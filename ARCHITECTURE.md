@@ -1,5 +1,24 @@
 # Architecture Decisions
 
+## 2026-12-29 — The console reports the version and crawler access
+
+**Decision.** On load, `scripts/site.js` prints the site version, whether
+search engines may index the page, and whether AI agents may crawl it. The
+crawler answers are computed in the browser from the live `robots.txt`, the
+page's `X-Robots-Tag` header and its robots meta tag. The version is the
+hand-bumped `SITE_VERSION` constant.
+
+**Alternatives weighed.**
+- *Hard-code the crawler status:* rejected; it would drift, since Cloudflare
+  can change `robots.txt` and headers without a commit.
+- *Stamp the commit hash at deploy:* rejected for now; it needs a build
+  command, which this repo deliberately avoids.
+
+**Consequences accepted.** Each page load makes two small extra requests.
+A firewall rule that blocks bots by identity is invisible to a browser, so
+the message reports what crawlers are told, not what the edge enforces. The
+version is only as accurate as the bump.
+
 ## 2026-08-08 — JS and CSS are served with revalidate-always caching via `_headers`
 
 **Decision.** Returning visitors could run stale JS/CSS against fresh HTML

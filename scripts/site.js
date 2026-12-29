@@ -722,4 +722,117 @@
 
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Site status — one console message for whoever opens developer
+  // tools: the release, and what crawlers are told. The answers are
+  // read from what the server sends for this page (robots.txt, the
+  // X-Robots-Tag header, the robots meta tag), never restated here, so
+  // they cannot drift from the real settings. A block at the network
+  // edge that targets bots by identity is not visible from a browser.
+  const SITE_VERSION = '2.1.0';
+  const ROBOTS_URL = '/robots.txt';
+  const STATUS_TIMEOUT_MS = 8000;
+  const HTTP_TOO_MANY_REQUESTS = 429;
+  const HTTP_SERVER_ERROR_MIN = 500;
+  const SEARCH_CRAWLERS = Object.freeze(['Googlebot', 'Bingbot']);
+  const AI_CRAWLERS = Object.freeze([
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
+    'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+    'Google-Extended', 'Applebot-Extended',
+    'PerplexityBot', 'Perplexity-User',
+    'meta-externalagent', 'Amazonbot', 'CCBot',
+  ]);
+  const NOINDEX_DIRECTIVE = /\b(?:noindex|none)\b/i;
+  const ROBOTS_META_SELECTOR = ['robots', ...SEARCH_CRAWLERS]
+    .map((name) => `meta[name="${name}" i]`)
+    .join(',');
+
+  // RFC 9309: consecutive User-agent lines share the rules after them.
+  const parseRobots = (text) => {
+    const groups = [];
+    let group = null;
+    text.split(/\r\n|\r|\n/).forEach((line) => {
+      const [, field, value] = line.replace(/#.*/, '').match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/) ?? [];
+      const name = field?.toLowerCase();
+      if (name === 'user-agent') {
+        if (!group || group.rules.length > 0) {
+          group = { agents: [], rules: [] };
+          groups.push(group);
+        }
+        group.agents.push(value.split('/')[0].toLowerCase());
+      } else if (group && (name === 'allow' || name === 'disallow')) {
+        group.rules.push({ allow: name === 'allow', pattern: value });
+      }
+    });
+    return groups;
+  };
+
+  const robotsPatternMatches = (pattern, path) => {
+    const anchored = pattern.endsWith('$');
+    const source = (anchored ? pattern.slice(0, -1) : pattern)
+      .replaceAll(/[.+?^${}()|[\]\\]/g, String.raw`\$&`)
+      .replaceAll('*', '.*');
+    return new RegExp(`^${source}${anchored ? '$' : ''}`).test(path);
+  };
+
+  // The longest matching rule wins; Allow wins a tie; no match allows.
+  const mayCrawl = (groups, crawler, path) => {
+    const rulesFor = (agent) => groups.filter(({ agents }) => agents.includes(agent));
+    const named = rulesFor(crawler.toLowerCase());
+    const [winner] = (named.length > 0 ? named : rulesFor('*'))
+      .flatMap(({ rules }) => rules)
+      .filter(({ pattern }) => pattern !== '' && robotsPatternMatches(pattern, path))
+      .sort((a, b) => b.pattern.length - a.pattern.length || Number(b.allow) - Number(a.allow));
+    return winner?.allow ?? true;
+  };
+
+  const fetchStatusSource = async (url, method) => {
+    const res = await fetch(url, {
+      method,
+      credentials: 'omit',
+      cache: 'no-cache',
+      signal: AbortSignal.timeout?.(STATUS_TIMEOUT_MS),
+    });
+    if (res.status === HTTP_TOO_MANY_REQUESTS || res.status >= HTTP_SERVER_ERROR_MIN) {
+      throw new Error(`http-${res.status}`);
+    }
+    return res;
+  };
+
+  const describeCrawl = (crawlers, canCrawl) => {
+    const allowed = crawlers.filter(canCrawl);
+    const blocked = crawlers.filter((crawler) => !canCrawl(crawler));
+    if (blocked.length === 0) return `allowed (${allowed.join(', ')})`;
+    if (allowed.length === 0) return `blocked (${blocked.join(', ')})`;
+    return `partly allowed (allowed: ${allowed.join(', ')}; blocked: ${blocked.join(', ')})`;
+  };
+
+  const reportSiteStatus = async () => {
+    const path = location.pathname;
+    let indexing = 'unknown, could not read the live settings';
+    let aiCrawling = indexing;
+    try {
+      const [robotsRes, pageRes] = await Promise.all([
+        fetchStatusSource(ROBOTS_URL, 'GET'),
+        fetchStatusSource(path, 'HEAD'),
+      ]);
+      // A missing robots.txt restricts nobody.
+      const groups = robotsRes.ok ? parseRobots(await robotsRes.text()) : [];
+      const canCrawl = (crawler) => mayCrawl(groups, crawler, path);
+      const metaDirectives = Array.from(document.querySelectorAll(ROBOTS_META_SELECTOR), (el) => el.content);
+      const noindex = [pageRes.headers.get('X-Robots-Tag') ?? '', ...metaDirectives]
+        .some((directives) => NOINDEX_DIRECTIVE.test(directives));
+      indexing = noindex ? 'blocked (noindex)' : describeCrawl(SEARCH_CRAWLERS, canCrawl);
+      aiCrawling = describeCrawl(AI_CRAWLERS, canCrawl);
+    } catch {
+      /* the lines below then say the status is unknown */
+    }
+    console.info([
+      `al-Kindi website, version ${SITE_VERSION}`,
+      `Search engine indexing: ${indexing}`,
+      `AI agent crawling: ${aiCrawling}`,
+    ].join('\n'));
+  };
+
+  window.addEventListener('load', reportSiteStatus, { once: true });
 })();
