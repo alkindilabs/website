@@ -272,7 +272,7 @@ a {
 .header--scrolled {
   align-items: center;
   padding-block: 0.6rem;
-  background: rgba(var(--color-night-rgb), 0.88);
+  background: rgb(var(--color-night-rgb));
   border-bottom: 1px solid var(--hairline);
   pointer-events: auto;
 }
@@ -1197,6 +1197,19 @@ a {
 .contact__link--sub:hover {
   color: rgba(255, 246, 232, 0.85);
   text-decoration-color: rgba(255, 246, 232, 0.50);
+}
+
+
+/* Not found — the one line 404.html shows. */
+
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: var(--space-md);
+  min-height: 100vh;
+  padding: var(--space-lg);
+  color: var(--color-dark-fg);
+  background: rgba(var(--color-night-rgb), 0.82);
 }
 
 
