@@ -16,7 +16,7 @@ The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal 
 - Certified True: Our own, in development. A document-inspection game for Steam.
 - [Octant](https://octant.app/): For Golem Foundation. Public goods funding contracts, design through deployment. Deployed to mainnet.
 - [Kleros](https://kleros.io/): For Cooperative Kleros. Arbitration contracts and fullstack implementation. Deployed to mainnet.
-- [Live Gantt](https://github.com/0xferit/live-gantt), [Wallet Proof](https://github.com/0xferit/proof-of-control), [uint-quantization-lib](https://github.com/0xferit/uint-quantization-lib), [slot-recycling-lib](https://github.com/0xferit/slot-recycling-lib): Open source by the founder.
+- [Live Gantt](https://claude.com/marketplace/plugins/live-gantt), [Wallet Proof](https://github.com/0xferit/proof-of-control), [uint-quantization-lib](https://github.com/0xferit/uint-quantization-lib), [slot-recycling-lib](https://github.com/0xferit/slot-recycling-lib), [Solidity Workbench](https://claude.com/marketplace/plugins/solidity-workbench): Open source by the founder.
 
 ## Services
 

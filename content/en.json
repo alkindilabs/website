@@ -39,6 +39,7 @@
   "projects.bench.proof": "Ask someone to prove they control a wallet. They sign a short text, and you see a zero-knowledge proof of it.",
   "projects.bench.quantization": "A Solidity library that packs a uint256 into a smaller field when rounding down is acceptable.",
   "projects.bench.recycling": "A Solidity library that reuses storage slots in mapping-backed collections, so new entries cost less gas.",
+  "projects.bench.workbench": "A plugin for coding agents. It finds where a Solidity contract can use less storage, and shows you the plan before it edits anything.",
   "services.label": "Services",
   "services.lead": "Contracts that hold value can't be almost right. We build to that standard, onchain and off.",
   "services.group.onchain": "Onchain Engineering",
