@@ -37,6 +37,7 @@ in `scripts/site.js`; new images, fonts, and logos land under `assets/`.
 - If a UI change needs new styling, put the styling in `styles/main.css`, not in JS.
 - New static files should not be added at repo root unless there is a strong reason. Protocol-mandated files are the exception and belong at root: `robots.txt` (RFC 9309), `sitemap.xml`, `llms.txt`, and `llms-full.txt` (per llmstxt.org), plus Cloudflare Pages' `_headers` and `_redirects`. Treat them as machine-readable infrastructure, not authored copy.
 - Any change to `content/<lang>.json` must bump `DICT_CACHE_VERSION` in `scripts/site.js` and the matching `content/en.json?v=...` preload URL in `index.html`, in lock-step, in the same commit. Returning visitors are served the dictionary cached under the old version token (localStorage plus `force-cache` fetch, with no revalidation path), so an unbumped version ships stale copy indefinitely; renumbered keys make it wrong copy, not just old copy. This is the rule newcomers miss most often.
+- Replacing an image means giving it a new file name and updating its references. Images keep the 4-hour cache, so new art under an old name leaves visitors on the old picture.
 
 ## JavaScript practices
 
