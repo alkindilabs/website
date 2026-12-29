@@ -26,6 +26,8 @@
   "projects.spectra.desc": "A real-time audio spectrum analyzer in the browser, with octave bands, a spectrogram and the standard weighting curves.",
   "projects.alpenstock.kind": "Our own",
   "projects.alpenstock.desc": "Measures your wealth against scarce assets such as gold and bitcoin, with each owner's share and a history of daily snapshots.",
+  "projects.amortizing.kind": "Our own",
+  "projects.amortizing.desc": "Shows whether a loan helps or hurts you once inflation is counted. Enter the amount, payments, interest and expected inflation, and see the result in today's money.",
   "projects.tabiya.kind": "Our own, in development",
   "projects.tabiya.desc": "Chess game review for the Mac. Stockfish finds the turning points and a language model explains them. It runs on your own machine, with no telemetry.",
   "projects.certified.kind": "Our own, in development",
