@@ -11,7 +11,7 @@ The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal 
 - [Kissahane](https://kissahane.space/): Our own. A private listening room in Lisbon, with an acoustics consultancy alongside.
 - [dydx.review](https://dydx.review/): Our own. Independent, read-only trading reviews for dYdX v4 addresses.
 - [Spectra](https://spectra.alkindi.workers.dev/): Our own. A real-time audio spectrum analyzer in the browser.
-- [Alpenstock](https://portfolio-atlas.pages.dev/): Our own. Tracks crypto and gold holdings at live market prices.
+- [Alpenstock](https://alpenstock.pages.dev/): Our own. Measures your wealth against scarce assets such as gold and bitcoin.
 - Tabiya: Our own, in development. Chess game review for the Mac.
 - Certified True: Our own, in development. A document-inspection game for Steam.
 - [Octant](https://octant.app/): For Golem Foundation. Public goods funding contracts, design through deployment. Deployed to mainnet.
