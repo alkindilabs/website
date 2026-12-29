@@ -69,8 +69,8 @@ in one IIFE.
   and are consumed with `var()`. Derive accent alphas with
   `color-mix(in srgb, var(--color-accent) N%, transparent)` instead of
   new rgba literals.
-- Match the file's existing vocabulary (hairline rules, plate corners,
-  mono machine-facts) before inventing a new one.
+- Match the file's existing vocabulary (hairline rules, the lit door, the
+  slogan face, mono machine-facts) before inventing a new one.
 - Every visual addition is checked at mobile widths and under
   `prefers-reduced-motion` before it ships.
 

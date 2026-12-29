@@ -6,10 +6,13 @@ al-Kindi is a small, focused studio that designs brands, ships products, and eng
 
 The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal LDA.
 
-## Selected Work
+## Projects
 
-- [Golem Foundation](https://www.alkindi.pt/#work): Public goods funding contracts, design through deployment. Deployed to mainnet.
-- [Cooperative Kleros](https://www.alkindi.pt/#work): Arbitration contracts and fullstack implementation. Deployed to mainnet.
+- [Kissahane](https://kissahane.space/): Our own. A private listening room in Lisbon, with an acoustics consultancy alongside.
+- [dydx.review](https://dydx.review/): Our own. Independent, read-only trading reviews for dYdX v4 addresses.
+- [Octant](https://octant.app/): For Golem Foundation. Public goods funding contracts, design through deployment. Deployed to mainnet.
+- [Kleros](https://kleros.io/): For Cooperative Kleros. Arbitration contracts and fullstack implementation. Deployed to mainnet.
+- [Live Gantt](https://github.com/0xferit/live-gantt), [Wallet Proof](https://github.com/0xferit/proof-of-control), [uint-quantization-lib](https://github.com/0xferit/uint-quantization-lib), [slot-recycling-lib](https://github.com/0xferit/slot-recycling-lib): Open source by the founder.
 
 ## Services
 
@@ -33,7 +36,7 @@ The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal 
 ## Links
 
 - [Homepage](https://www.alkindi.pt/)
-- [Selected Work](https://www.alkindi.pt/#work)
+- [Projects](https://www.alkindi.pt/#projects)
 - [About](https://www.alkindi.pt/#about)
 - [Origin of the name](https://www.alkindi.pt/#origin)
 - [Team](https://www.alkindi.pt/#team)
