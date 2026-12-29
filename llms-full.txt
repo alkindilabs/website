@@ -16,6 +16,7 @@ Legal entity: Alkindi, Unipessoal LDA. Based in Lisbon, Portugal.
 - dydx.review (https://dydx.review/): independent, read-only trading reviews for dYdX v4 addresses, covering profit, risk, habits and tax, worked out from public chain data. Not affiliated with dYdX. Source: https://github.com/alkindilabs/dydx-trading-dashboard
 - Spectra (https://spectra.alkindi.workers.dev/): a real-time audio spectrum analyzer in the browser, with a log-frequency axis, constant-Q octave bands, a spectrogram and A/C/Z weighting.
 - Alpenstock (https://alpenstock.pages.dev/): measures your wealth against scarce assets such as gold and bitcoin, with each owner's share and a history of daily snapshots.
+- amortizing.loan (https://amortizing.loan/): shows whether a loan helps or hurts you once inflation is counted. Enter the amount, payments, interest and expected inflation, and it gives the result in today's money, with the break-even inflation rate.
 - Tabiya (in development): chess game review for the Mac. Stockfish computes and a language model explains.
 - Certified True (in development): a single-player document-inspection game for Steam.
 

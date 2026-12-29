@@ -26,6 +26,8 @@
   "projects.spectra.desc": "Tarayıcıda çalışan gerçek zamanlı ses spektrumu analizörü: oktav bantları, spektrogram ve standart ağırlıklandırma eğrileriyle.",
   "projects.alpenstock.kind": "Kendi projemiz",
   "projects.alpenstock.desc": "Servetinizi altın ve bitcoin gibi kıt varlıklara göre ölçer; her ortağın payını ve günlük kayıtların geçmişini gösterir.",
+  "projects.amortizing.kind": "Kendi projemiz",
+  "projects.amortizing.desc": "Enflasyon hesaba katıldığında bir kredinin size yarar mı zarar mı getirdiğini gösterir. Tutarı, taksit sayısını, faizi ve beklediğiniz enflasyonu girin; sonucu bugünün parasıyla görün.",
   "projects.tabiya.kind": "Kendi projemiz, geliştiriliyor",
   "projects.tabiya.desc": "Mac için satranç oyunu incelemesi. Stockfish dönüm noktalarını bulur, bir dil modeli açıklar. Kendi bilgisayarınızda, telemetri olmadan çalışır.",
   "projects.certified.kind": "Kendi projemiz, geliştiriliyor",

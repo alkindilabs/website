@@ -668,6 +668,7 @@ a {
 .door--dydx .door__view      { background-size: 260% auto; background-position: 17% 25%; }
 .door--spectra .door__view   { background-size: 280% auto; background-position: 78% 34%; }
 .door--alpenstock .door__view { background-size: 280% auto; background-position: 46% 14%; }
+.door--amortizing .door__view { background-size: 300% auto; background-position: 88% 14%; }
 .door--tabiya .door__view    { background-size: 300% auto; background-position: 4% 78%; }
 .door--certified .door__view { background-size: 260% auto; background-position: 96% 62%; }
 .door--octant .door__view    { background-size: 300% auto; background-position: 48% 67%; }
@@ -677,7 +678,7 @@ a {
 
 
 /* Projects — an arcade of doors. Phones lay each door beside its text;
-   wide screens stand them four to a row. */
+   wide screens stand them three to a row. */
 
 .arcade {
   display: grid;
@@ -1303,7 +1304,12 @@ a {
   }
 
   .arcade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+    align-content: start;
   }
 
   .ledger__row {
@@ -1327,15 +1333,6 @@ a {
 }
 
 @media (min-width: 64rem) {
-  .arcade {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .project {
-    grid-template-columns: 1fr;
-    align-content: start;
-  }
-
   .origin {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2xl);
