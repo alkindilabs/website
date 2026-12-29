@@ -94,11 +94,5 @@
   "contact.cta.secondary": "Send a project brief",
   "footer.tagline": "Digital Product Studio",
   "footer.creditPrefix": "Branding, Graphics & UI Design by",
-  "footer.legal": "Alkindi, Unipessoal LDA · Lisbon",
-  "footer.colophon.corpus": "Corpus",
-  "footer.colophon.corpusValue": "{langs} languages · {keys} keys · {glyphs} glyphs",
-  "footer.colophon.frequent": "Most frequent letter",
-  "footer.colophon.frequentValue": "{letter} · {pct}% · al‑Kindi would start here",
-  "footer.colophon.mural": "Mural",
-  "footer.colophon.type": "Set in"
+  "footer.legal": "Alkindi, Unipessoal LDA · Lisbon"
 }

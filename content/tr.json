@@ -94,11 +94,5 @@
   "contact.cta.secondary": "Proje brifi gönderin",
   "footer.tagline": "Dijital Ürün Stüdyosu",
   "footer.creditPrefix": "Markalama, Grafik ve Arayüz Tasarımı:",
-  "footer.legal": "Alkindi, Unipessoal LDA · Lizbon",
-  "footer.colophon.corpus": "Derlem",
-  "footer.colophon.corpusValue": "{langs} dil · {keys} anahtar · {glyphs} glif",
-  "footer.colophon.frequent": "En sık harf",
-  "footer.colophon.frequentValue": "{letter} · %{pct} · al‑Kindi buradan başlardı",
-  "footer.colophon.mural": "Desen",
-  "footer.colophon.type": "Dizgi"
+  "footer.legal": "Alkindi, Unipessoal LDA · Lizbon"
 }
