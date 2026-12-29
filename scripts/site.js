@@ -225,7 +225,7 @@
   //    dictionary so translatable nodes never stay blank.
 
   const DICT_CACHE_PREFIX = 'alkindi-i18n:';
-  const DICT_CACHE_VERSION = 'v18';
+  const DICT_CACHE_VERSION = 'v19';
   const DICT_TIMEOUT_VISIBLE_MS = 8000;
   const DICT_RETRY_MAX = 2;
   const DICT_RETRY_BACKOFF_MS = 250;
@@ -629,83 +629,6 @@
     return { refresh: refreshPlate };
   })();
 
-  // Living colophon — the footer's ruled row of facts the page
-  // computes about itself: dictionary size, the most frequent letter
-  // (recomputed per language, the namesake's first move), which mural
-  // asset this viewport was actually served, and the typefaces.
-  // Labels and value templates live in content/<lang>.json; every
-  // number here is genuinely measured, never hardcoded.
-  const LETTER_PATTERN = /\p{L}/u;
-  const MURAL_FILE_PATTERN = /([\w-]+\.(?:avif|webp))/;
-
-  const fillTemplate = (key, substitutions) => {
-    let out = t(key) ?? '';
-    for (const [name, value] of Object.entries(substitutions)) {
-      out = out.replace(`{${name}}`, value);
-    }
-    return out;
-  };
-
-  const renderColophonMural = () => {
-    const muralEl = document.querySelector('[data-colophon-mural]');
-    if (!muralEl) return;
-    const muralMatch = getComputedStyle(document.body).backgroundImage.match(MURAL_FILE_PATTERN);
-    if (muralMatch) muralEl.textContent = muralMatch[1];
-  };
-
-  const renderColophon = () => {
-    const root = document.querySelector('[data-colophon]');
-    const dict = dicts[currentLang];
-    if (!root || !dict) return;
-
-    const corpus = Object.values(dict).join('');
-    const letterCounts = new Map();
-    for (const ch of corpus.toLocaleUpperCase(currentLang)) {
-      if (LETTER_PATTERN.test(ch)) letterCounts.set(ch, (letterCounts.get(ch) ?? 0) + 1);
-    }
-    let totalLetters = 0;
-    let topLetter = '';
-    let topCount = 0;
-    letterCounts.forEach((count, ch) => {
-      totalLetters += count;
-      if (count > topCount) {
-        topCount = count;
-        topLetter = ch;
-      }
-    });
-    const topShare = totalLetters ? (topCount / totalLetters) * 100 : 0;
-
-    root.querySelector('[data-colophon-corpus]').textContent = fillTemplate('footer.colophon.corpusValue', {
-      langs: SUPPORTED_LANGS.size,
-      keys: Object.keys(dict).length,
-      glyphs: corpus.length.toLocaleString(currentLang),
-    });
-    root.querySelector('[data-colophon-frequent]').textContent = fillTemplate('footer.colophon.frequentValue', {
-      letter: topLetter,
-      pct: topShare.toLocaleString(currentLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
-    });
-    renderColophonMural();
-    const firstFamily = (varName) => getComputedStyle(document.documentElement)
-      .getPropertyValue(varName)
-      .split(',')[0]
-      .trim()
-      .replaceAll("'", '');
-    document.querySelector('[data-colophon-type]').textContent =
-      ['--font-sans', '--font-slogan', '--font-mono'].map(firstFamily).join(' · ');
-  };
-
-  // The served mural variant follows CSS breakpoints; keep the
-  // colophon's mural line honest across window resizes.
-  let colophonResizePending = false;
-  window.addEventListener('resize', () => {
-    if (colophonResizePending) return;
-    colophonResizePending = true;
-    requestAnimationFrame(() => {
-      colophonResizePending = false;
-      renderColophonMural();
-    });
-  }, { passive: true });
-
   const applyTranslations = () => {
     document.documentElement.lang = currentLang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -717,7 +640,6 @@
       if (value != null && value !== '') el.setAttribute('aria-label', value);
     });
     freqPlate?.refresh();
-    renderColophon();
   };
 
   const langItems = Array.from(document.querySelectorAll('.lang-switch__item'));

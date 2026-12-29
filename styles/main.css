@@ -1211,32 +1211,6 @@ a {
   margin-block-start: var(--space-2xl);
 }
 
-/* Living colophon — a ruled row of mono facts the page computes about
-   itself at load (dictionary size, letter frequency, which mural asset
-   this viewport was served, the typefaces). Values are machine facts
-   filled by scripts/site.js; labels come from content/<lang>.json. */
-.colophon {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--space-md) var(--space-lg);
-  margin-block-end: var(--space-xl);
-}
-
-.colophon dt {
-  font-size: var(--t-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: rgba(255, 246, 232, 0.40);
-}
-
-.colophon dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.02em;
-  color: rgba(255, 246, 232, 0.78);
-}
-
 .footer__line {
   margin: 0;
   max-width: unset;
