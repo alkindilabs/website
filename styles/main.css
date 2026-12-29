@@ -1214,15 +1214,13 @@ a {
 }
 
 
-/* Footer — restrained closing whisper. Hairline anchor + two
-   small text lines. Brand pulled inline so the footer carries
+/* Footer — restrained closing whisper: two small text
+   lines. Brand pulled inline so the footer carries
    nothing the rest of the page already said louder. */
 
 .site-footer {
   background-color: transparent;
-  padding-block: var(--space-3xl) var(--space-xl);
-  border-top: 1px solid rgba(255, 246, 232, 0.08);
-  margin-block-start: var(--space-2xl);
+  padding-block: var(--space-xl);
 }
 
 .footer__line {
