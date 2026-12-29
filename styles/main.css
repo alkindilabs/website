@@ -428,6 +428,7 @@ a {
   );
   position: relative;
   isolation: isolate;
+  color: var(--color-dark-fg);
 }
 
 #projects { --scrim-alpha: 0.90; }
@@ -674,10 +675,6 @@ a {
 /* Projects — an arcade of doors. Phones lay each door beside its text;
    wide screens stand the four in a row. */
 
-#projects {
-  color: var(--color-dark-fg);
-}
-
 .arcade {
   display: grid;
   gap: var(--space-xl) var(--space-lg);
@@ -863,10 +860,6 @@ a {
 /* Services — the three onchain services stand side by side; everything
    else is a ledger. */
 
-#services {
-  color: var(--color-dark-fg);
-}
-
 .service-group + .service-group {
   margin-block-start: var(--space-2xl);
 }
@@ -896,10 +889,6 @@ a {
 
 
 /* About */
-
-.about {
-  color: var(--color-dark-fg);
-}
 
 .about__body {
   display: grid;
@@ -1024,10 +1013,6 @@ a {
 }
 
 /* Team — the two people behind the doors. */
-
-.team {
-  color: var(--color-dark-fg);
-}
 
 .team__list {
   display: grid;
