@@ -3,3 +3,6 @@
 
 /styles/*
   Cache-Control: private, max-age=0, must-revalidate
+
+/assets/images/ferit-tuncer*
+  Cache-Control: private, max-age=0, must-revalidate

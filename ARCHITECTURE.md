@@ -35,6 +35,16 @@ atomically from the visitor's point of view.
 repeat visits lose 4-hour asset caching. A fair trade for a
 marketing-critical site deployed straight from `main`.
 
+## 2026-12-29 — Missing files return a real 404
+
+**Decision.** `404.html` exists at repo root. Without it, Cloudflare Pages
+treats the site as a single-page app and answers every missing path with
+`index.html`, status 200, cached for 4 hours. A picture requested under a
+name that is not deployed, for example by a page that was open during a
+deploy, was therefore remembered as a broken picture. The founder portrait
+also revalidates on every load via `_headers`, and its former names redirect
+to the current one.
+
 ## 2026-08-08 — Internal docs are kept off production via a `_redirects` manifest
 
 **Decision.** Cloudflare Pages deploys this repository verbatim (no build
