@@ -669,7 +669,7 @@ a {
 .door--octant .door__view    { background-size: 300% auto; background-position: 48% 67%; }
 .door--kleros .door__view    { background-size: 260% auto; background-position: 71% 100%; }
 .door--munevver .door__view  { background-size: 240% auto; background-position: 14% 0%; }
-.door--ferit .door__view     { background-image: none; }
+.door--ferit .door__view     { background-image: none; object-position: 38% 50%; } /* keeps the lantern in view */
 
 
 /* Projects — an arcade of doors. Phones lay each door beside its text;
