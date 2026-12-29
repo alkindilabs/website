@@ -10,7 +10,7 @@ The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal 
 
 - [Kissahane](https://kissahane.space/): Our own. A private listening room in Lisbon, with an acoustics consultancy alongside.
 - [dydx.review](https://dydx.review/): Our own. Independent, read-only trading reviews for dYdX v4 addresses.
-- Spectra: Our own. A real-time audio spectrum analyzer in the browser.
+- [Spectra](https://spectra.alkindi.workers.dev/): Our own. A real-time audio spectrum analyzer in the browser.
 - [Portfolio Atlas](https://portfolio-atlas.pages.dev/): Our own. Tracks crypto and gold holdings at live market prices.
 - Tabiya: Our own, in development. Chess game review for the Mac.
 - Certified True: Our own, in development. A document-inspection game for Steam.

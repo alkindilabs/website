@@ -14,7 +14,7 @@ Legal entity: Alkindi, Unipessoal LDA. Based in Lisbon, Portugal.
 
 - Kissahane (https://kissahane.space/): a private listening room in Lisbon, after Japan's listening cafés, with an acoustics consultancy alongside. The studio also built its website, booking and 3D model of the room.
 - dydx.review (https://dydx.review/): independent, read-only trading reviews for dYdX v4 addresses, covering profit, risk, habits and tax, worked out from public chain data. Not affiliated with dYdX. Source: https://github.com/alkindilabs/dydx-trading-dashboard
-- Spectra: a real-time audio spectrum analyzer in the browser, with a log-frequency axis, constant-Q octave bands, a spectrogram and A/C/Z weighting.
+- Spectra (https://spectra.alkindi.workers.dev/): a real-time audio spectrum analyzer in the browser, with a log-frequency axis, constant-Q octave bands, a spectrogram and A/C/Z weighting.
 - Portfolio Atlas (https://portfolio-atlas.pages.dev/): tracks crypto and gold holdings at live market prices, with each owner's share and a history of daily snapshots.
 - Tabiya (in development): chess game review for the Mac. Stockfish computes and a language model explains.
 - Certified True (in development): a single-player document-inspection game for Steam.
