@@ -26,10 +26,11 @@ Legal entity: Alkindi, Unipessoal LDA. Based in Lisbon, Portugal.
 
 ### Open source by the founder
 
-- Live Gantt (https://github.com/0xferit/live-gantt): turns the plan in a Claude Code or Codex session into a live timeline, with a forecast finish for each milestone.
+- Live Gantt (https://claude.com/marketplace/plugins/live-gantt): turns the plan in a Claude Code or Codex session into a live timeline, with a forecast finish for each milestone. Source: https://github.com/0xferit/live-gantt
 - Wallet Proof (https://github.com/0xferit/proof-of-control): ask someone to prove they control a wallet; they sign a short text, and you see a zero-knowledge proof of it.
 - uint-quantization-lib (https://github.com/0xferit/uint-quantization-lib): a Solidity library that packs a uint256 into a smaller field when rounding down is acceptable.
 - slot-recycling-lib (https://github.com/0xferit/slot-recycling-lib): a Solidity library that reuses storage slots in mapping-backed collections.
+- Solidity Workbench (https://claude.com/marketplace/plugins/solidity-workbench): a plugin for coding agents that finds where a Solidity contract can use less storage, and shows you the plan before it edits anything. Source: https://github.com/0xferit/bench-and-wrench
 
 ## Services
 

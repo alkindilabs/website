@@ -39,6 +39,7 @@
   "projects.bench.proof": "Birinden bir cüzdanı kontrol ettiğini kanıtlamasını isteyin. O kısa bir metin imzalar, siz bunun sıfır bilgi kanıtını görürsünüz.",
   "projects.bench.quantization": "Aşağı yuvarlamanın kabul edilebilir olduğu yerde uint256 değerini daha küçük bir alana sığdıran Solidity kütüphanesi.",
   "projects.bench.recycling": "Mapping tabanlı koleksiyonlarda depolama yuvalarını yeniden kullanan, yeni kayıtların gas maliyetini düşüren Solidity kütüphanesi.",
+  "projects.bench.workbench": "Kodlama ajanları için bir eklenti. Bir Solidity sözleşmesinin nerede daha az depolama kullanabileceğini bulur, hiçbir şeyi değiştirmeden önce planı size gösterir.",
   "services.label": "Hizmetler",
   "services.lead": "Değer taşıyan sözleşmeler 'neredeyse doğru' olamaz. Zincir üstünde ve dışında, bu standarda göre üretiyoruz.",
   "services.group.onchain": "Zincir Üstü Mühendislik",
