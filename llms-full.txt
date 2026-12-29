@@ -8,19 +8,24 @@ Sound reasoning. Elegant engineering.
 
 Legal entity: Alkindi, Unipessoal LDA. Based in Lisbon, Portugal.
 
-## Selected Work
+## Projects
 
-### Golem Foundation
+### Our own
 
-Public goods funding contracts for Octant, the Golem Foundation's participatory funding platform: designed, implemented, tested, and deployed by the studio. One accountable hand from specification to mainnet.
+- Kissahane (https://kissahane.space/): a private listening room in Lisbon, after Japan's listening cafés, with an acoustics consultancy alongside. The studio also built its website, booking and 3D model of the room.
+- dydx.review (https://dydx.review/): independent, read-only trading reviews for dYdX v4 addresses, covering profit, risk, habits and tax, worked out from public chain data. Not affiliated with dYdX. Source: https://github.com/alkindilabs/dydx-trading-dashboard
 
-Proof of work: https://github.com/golemfoundation/octant-v2-core/commits?author=0xferit
+### Built for others
 
-### Cooperative Kleros
+- Octant (https://octant.app/), for Golem Foundation: public goods funding contracts for the foundation's participatory funding platform, designed, implemented, tested, and deployed by the studio. Proof of work: https://github.com/golemfoundation/octant-v2-core/commits?author=0xferit
+- Kleros (https://kleros.io/), for Cooperative Kleros: arbitration and token distribution contracts for the decentralized dispute resolution protocol, together with the fullstack application around them. Proof of work: https://github.com/kleros/kleros/commits?author=0xferit
 
-Arbitration and token distribution contracts for Kleros, the decentralized dispute resolution protocol, together with the fullstack application around them: from contract storage layout to the interface users touch.
+### Open source by the founder
 
-Proof of work: https://github.com/kleros/kleros/commits?author=0xferit
+- Live Gantt (https://github.com/0xferit/live-gantt): turns the plan in a Claude Code or Codex session into a live timeline, with a forecast finish for each milestone.
+- Wallet Proof (https://github.com/0xferit/proof-of-control): ask someone to prove they control a wallet; they sign a short text, and you see a zero-knowledge proof of it.
+- uint-quantization-lib (https://github.com/0xferit/uint-quantization-lib): a Solidity library that packs a uint256 into a smaller field when rounding down is acceptable.
+- slot-recycling-lib (https://github.com/0xferit/slot-recycling-lib): a Solidity library that reuses storage slots in mapping-backed collections.
 
 ## Services
 

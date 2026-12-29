@@ -1,5 +1,5 @@
 (() => {
-  const SCROLL_THRESHOLD = 80;
+  const HEADER_FOLD_VIEWPORT_RATIO = 0.6;
   const ACTIVE_SECTION_VIEWPORT_RATIO = 0.35;
   const REVEAL_THRESHOLD = 0;
   const REVEAL_ROOT_MARGIN = '0px 0px 12% 0px';
@@ -45,7 +45,7 @@
     const scrollY = window.scrollY;
     const activeLink = findActiveLink(scrollY);
 
-    header.classList.toggle('header--scrolled', scrollY > SCROLL_THRESHOLD);
+    header.classList.toggle('header--scrolled', scrollY > window.innerHeight * HEADER_FOLD_VIEWPORT_RATIO);
 
     navItems.forEach(({ link }) => {
       const active = link === activeLink;
@@ -225,7 +225,7 @@
   //    dictionary so translatable nodes never stay blank.
 
   const DICT_CACHE_PREFIX = 'alkindi-i18n:';
-  const DICT_CACHE_VERSION = 'v16';
+  const DICT_CACHE_VERSION = 'v17';
   const DICT_TIMEOUT_VISIBLE_MS = 8000;
   const DICT_RETRY_MAX = 2;
   const DICT_RETRY_BACKOFF_MS = 250;
@@ -238,7 +238,7 @@
   // visible blank gap.
   const SAFETY_DICT = Object.freeze({
     'lang.switch': 'Language',
-    'nav.work': 'Work',
+    'nav.projects': 'Projects',
     'nav.services': 'Services',
     'nav.about': 'About',
     'nav.team': 'Team',
@@ -251,7 +251,7 @@
     'hero.bodyRight': 'We search for the best definition of the problem, explore the possible answers, and build only what should be built.',
     'hero.cta': 'Start a project',
     'cta.book': 'Book a free consultation',
-    'work.label': 'Selected Work',
+    'projects.label': 'Projects',
     'services.label': 'Services',
     'about.label': 'About al-Kindi',
     'origin.label': 'Origin',

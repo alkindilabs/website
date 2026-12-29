@@ -120,6 +120,17 @@ button { cursor: pointer; }
     url('../assets/images/munevver-pattern-1536.webp') type('image/webp')
   );
 
+  /* Door — the mural's lit archway, traced as a mask. Projects and
+     people are both seen through it. */
+  --door-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M50 0C52 10 63 15 76 22 92 30 100 42 100 57 100 73 92 82 82 91 90 94 93 99 93 106V150H7V106C7 99 10 94 18 91 8 82 0 73 0 57 0 42 8 30 24 22 37 15 48 10 50 0Z'/%3E%3C/svg%3E");
+  --door-rim:   3px;
+  --door-ratio: 2 / 3;
+
+  --hairline:   rgba(255, 246, 232, 0.10);
+
+  /* Height of the full-width mural: every asset is 1536 × 2741. */
+  --mural-height: calc(100vw * 2741 / 1536 + 1px);
+
   /* Typography */
   --font-fallback: system-ui, -apple-system, sans-serif;
   --font-sans:    'UnivaNova', var(--font-fallback);
@@ -178,6 +189,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 3rem;
 }
 
 body {
@@ -193,9 +205,13 @@ body {
   font-feature-settings: 'kern' on, 'liga' on, 'calt' on;
   color: var(--color-fg);
   background-color: var(--color-night);
-  background-image: var(--mural-image);
+  /* The gradient sinks the mural's last stretch into the night, so its
+     bottom edge never shows as a line behind a section. */
+  background-image:
+    linear-gradient(to bottom, transparent 88%, var(--color-night) 100%),
+    var(--mural-image);
   background-repeat: no-repeat;
-  background-size: 100% auto;
+  background-size: 100% var(--mural-height), 100% auto;
   background-position: center top;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -251,8 +267,25 @@ a {
   transition: transform 0.4s ease, background 0.4s ease;
 }
 
+/* Past the hero the menu folds from a floating column into a bar, so it
+   never sits on top of the reading columns. */
 .header--scrolled {
-  background: transparent;
+  align-items: center;
+  padding-block: 0.6rem;
+  background: rgba(var(--color-night-rgb), 0.88);
+  border-bottom: 1px solid var(--hairline);
+  pointer-events: auto;
+}
+
+.header--scrolled .nav__links {
+  flex-direction: row;
+  gap: var(--space-md);
+}
+
+.header--scrolled .lang-switch {
+  position: static;
+  transform: none;
+  margin-inline: auto var(--space-lg);
 }
 
 .nav__logo {
@@ -377,13 +410,12 @@ a {
 /* Tonal score — each section is a room with its own darkness, feather
    width, and warmth (amber mixed into the scrim reads as light
    temperature, not tint). The middle three sit in a tight reading
-   band; Origin and Contact open unambiguously so scrolling ends in a
+   band; About and Contact open unambiguously so scrolling ends in a
    slow dawn toward the booking CTA. Deepest dark sits under the
    densest text (Services). */
-#work,
+#projects,
 #services,
 .about,
-.origin,
 .team,
 .contact {
   --scrim-alpha: 0.92;
@@ -398,17 +430,15 @@ a {
   isolation: isolate;
 }
 
-#work    { --scrim-alpha: 0.90; }
-#services { --scrim-alpha: 0.95; }
-.about   { --scrim-alpha: 0.93; }
-.origin  { --scrim-alpha: 0.84; --scrim-feather: 8rem; --scrim-warmth: 2%; }
+#projects { --scrim-alpha: 0.90; }
+#services { --scrim-alpha: 0.91; }
+.about   { --scrim-alpha: 0.86; --scrim-feather: 8rem; --scrim-warmth: 2%; }
 .team    { --scrim-alpha: 0.93; }
 .contact { --scrim-alpha: 0.72; --scrim-feather: 9rem; --scrim-warmth: 3%; }
 
-#work::before,
+#projects::before,
 #services::before,
 .about::before,
-.origin::before,
 .team::before,
 .contact::before {
   content: '';
@@ -434,14 +464,16 @@ a {
   pointer-events: none;
 }
 
-/* The mural returns on purpose — Origin and Contact carry their own
-   deliberate crops of the same mural under their opened scrims (dense
-   geometry behind the lore, a calmer dawn behind the close). The crop
+/* The mural returns on purpose — Services, About and Contact carry their own
+   deliberate crops of the same mural under their scrims (the crystal
+   garden behind the ledger, dense geometry behind the lore, a calmer
+   dawn behind the close). The crop
    rides the scrim's ::before under the same feathered mask, so it
    fades to the body mural at the seams instead of cutting against it.
    Same artwork, recropped; the asset is the exact file already in
    cache from the body background at every breakpoint. */
-.origin::before,
+#services::before,
+.about::before,
 .contact::before {
   background-image:
     linear-gradient(var(--scrim-color), var(--scrim-color)),
@@ -449,14 +481,13 @@ a {
   background-size: auto, cover;
 }
 
-.origin::before  { background-position: 0 0, center 30%; }
+#services::before { background-position: 0 0, center 100%; }
+.about::before  { background-position: 0 0, center 30%; }
 .contact::before { background-position: 0 0, center 75%; }
 
 
-/* Grain / noise overlay — shared */
-.hero::after,
-.team::after,
-.contact::after {
+/* Grain / noise overlay */
+.hero::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -562,93 +593,212 @@ a {
   flex-shrink: 0;
 }
 
-/* Folio mark — every section is a numbered plate in one bound volume.
-   The counter lives in the ::after, which the cipher animation's
-   textContent rewrites never touch, so the catalog number holds steady
-   while the label decrypts beside it. */
-main {
-  counter-reset: plate;
-}
+/* Section top — label over a lead set in the hero's slogan face. */
 
-.section__label::after {
-  counter-increment: plate;
-  content: counter(plate, decimal-leading-zero);
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  letter-spacing: var(--tracking-wide);
-  color: var(--text-on-dark-muted);
-}
-
-
-/* Selected work */
-
-#work {
-  background-color: transparent;
-  color: var(--color-dark-fg);
-}
-
-.work__top {
+.section__top {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   margin-block-end: var(--space-2xl);
 }
 
-
-.work-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: var(--space-lg);
+.section__lead {
+  font-family: var(--font-slogan);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.9rem);
+  line-height: 1.15;
+  max-width: 30ch;
+  text-wrap: balance;
 }
 
-.work-item {
-  position: relative;
-  display: grid;
-  gap: 0.3rem;
-  padding: var(--space-xl);
-  background:
-    radial-gradient(120% 80% at 30% 20%, color-mix(in srgb, var(--color-accent) 6%, transparent) 0%, transparent 55%),
-    linear-gradient(165deg, rgba(20, 17, 13, 0.72) 0%, rgba(5, 4, 3, 0.55) 100%);
-  border: 1px solid rgba(255, 246, 232, 0.06);
-  transition: border-color 0.4s ease;
-}
-
-.work-item:hover {
-  border-color: rgba(255, 246, 232, 0.14);
-}
-
-.work-item__client {
-  font-size: var(--t-xs);
+.group-label {
+  font-size: var(--t-base);
+  font-weight: 500;
+  line-height: var(--leading-snug);
   color: var(--color-accent);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  margin-block-end: var(--space-md);
 }
 
-.work-item__role {
-  font-size: var(--t-lg);
+
+/* Aref Ruqaa has no ş or ğ, so in Turkish the headings below the hero
+   are set whole in the hero's lead face instead of mixing two in a word.
+   Eagle Lake runs wide; size-adjusting keeps the line lengths. */
+:lang(tr) :is(.section__lead, .pillar__title, .contact__heading, .member__name) {
+  font-family: var(--font-slogan-lead);
   font-weight: 400;
+  font-size-adjust: 0.44;
+}
+
+
+/* Door — one lit archway. The element is the rim, .door__view is what
+   lies behind it: a crop of the mural (the same file the page background
+   already loaded, sized in door widths) or a portrait. */
+
+.door {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--door-ratio);
+  background: linear-gradient(to bottom, #fff0b8, var(--color-accent) 60%, #d9731a);
+  -webkit-mask: var(--door-shape) center / 100% 100% no-repeat;
+  mask: var(--door-shape) center / 100% 100% no-repeat;
+}
+
+.door__view {
+  position: absolute;
+  inset: var(--door-rim) var(--door-rim) 0;
+  display: block;
+  width: calc(100% - var(--door-rim) * 2);
+  height: calc(100% - var(--door-rim));
+  object-fit: cover;
+  background-image: var(--mural-image);
+  background-repeat: no-repeat;
+  -webkit-mask: var(--door-shape) center / 100% 100% no-repeat;
+  mask: var(--door-shape) center / 100% 100% no-repeat;
+  filter: brightness(0.86);
+  transition: filter 0.5s ease;
+}
+
+.project:hover .door__view,
+.project:focus-within .door__view,
+.member:hover .door__view {
+  filter: brightness(1.12);
+}
+
+.door--kissahane .door__view { background-size: 320% auto; background-position: 100% 3%; }
+.door--dydx .door__view      { background-size: 260% auto; background-position: 17% 25%; }
+.door--octant .door__view    { background-size: 300% auto; background-position: 48% 67%; }
+.door--kleros .door__view    { background-size: 260% auto; background-position: 71% 100%; }
+.door--munevver .door__view  { background-size: 240% auto; background-position: 14% 0%; }
+.door--ferit .door__view     { background-image: none; }
+
+
+/* Projects — an arcade of doors. Phones lay each door beside its text;
+   wide screens stand the four in a row. */
+
+#projects {
+  color: var(--color-dark-fg);
+}
+
+.arcade {
+  display: grid;
+  gap: var(--space-xl) var(--space-lg);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(6rem, 30%) 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.project__text,
+.member__text {
+  min-width: 0;
+}
+
+.project__kind,
+.member__role {
+  display: block;
+  font-size: var(--t-sm);
+  color: var(--color-accent);
+}
+
+.project__name,
+.member__name {
+  font-family: var(--font-slogan);
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.member__role { margin-block-start: var(--space-sm); }
+
+.project__name a {
+  transition: var(--transition-color);
+}
+
+.project__name a:hover,
+.project__name a:focus-visible {
+  color: var(--color-accent);
+}
+
+.project__desc,
+.member__bio {
+  font-size: var(--t-sm);
+  color: var(--text-on-dark);
+  margin-block-start: 0.75rem;
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  padding-block-start: var(--space-md);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: var(--t-sm);
+  color: var(--color-dark-fg);
+  border-bottom: 1px solid var(--decoration-on-dark);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.text-link__label { overflow-wrap: anywhere; }
+
+.text-link__mark { color: var(--color-accent); }
+
+.text-link:hover {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+
+:is(.text-link, .project__name a, .ledger__link, .nav__link, .nav__logo, .lang-switch__item, .cta-inline, .contact__link):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+
+/* Ledger — ruled rows, name left, one plain sentence right. */
+
+.bench {
+  margin-block-start: var(--space-2xl);
+}
+
+.ledger__row {
+  display: grid;
+  gap: var(--space-xs) var(--space-lg);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--hairline);
+}
+
+.ledger__row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ledger__title {
+  font-size: var(--t-base);
+  font-weight: 500;
   line-height: var(--leading-snug);
 }
 
-.work-item__desc {
-  font-size: var(--t-sm);
-  color: var(--text-on-dark-muted);
-  line-height: var(--leading-base);
-  max-width: 56ch;
-  margin-top: var(--space-sm);
+.ledger__link {
+  text-decoration: underline;
+  text-decoration-color: var(--decoration-on-dark);
+  text-underline-offset: 0.25em;
+  transition: var(--transition-color);
 }
 
-.work-item__status {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--text-on-dark-muted);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  margin-top: var(--space-sm);
+.ledger__link:hover { color: var(--color-accent); }
+
+.ledger__desc {
+  font-size: var(--t-sm);
+  color: var(--text-on-dark);
 }
+
+.ledger__links { padding-block-start: var(--space-sm); }
 
 .cta-inline {
   display: inline-block;
@@ -705,231 +855,77 @@ main {
   outline: none;
 }
 
-#work .cta-chip {
-  margin-block-start: var(--space-lg);
+#projects .cta-chip {
+  margin-block-start: var(--space-xl);
 }
 
 
-/* Services */
+/* Services — the three onchain services stand side by side; everything
+   else is a ledger. */
 
 #services {
-  background-color: transparent;
   color: var(--color-dark-fg);
 }
 
-.services__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  margin-block-end: var(--space-2xl);
-}
-
-.work__lead,
-.services__lead {
-  font-size: var(--t-xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  max-width: 38ch;
-}
-
-.service-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.service-item {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.3rem var(--space-lg);
-  padding-block: var(--space-xl);
-  align-items: start;
-  margin-inline: calc(-1 * var(--space-lg));
-  padding-inline: var(--space-lg);
-}
-
-.service-item__index {
-  grid-column: 1;
-  grid-row: 1;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--color-accent);
-  letter-spacing: var(--tracking-wide);
-  padding-top: 0.35em; /* optical alignment with title */
-}
-
-.service-item__title {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: var(--t-lg);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-}
-
-.service-item__desc {
-  grid-column: 2;
-  grid-row: 2;
-  font-size: var(--t-sm);
-  color: var(--text-on-dark-muted);
-  line-height: var(--leading-base);
-  max-width: 56ch;
-  margin-top: var(--space-sm);
-}
-
-.service-group {
+.service-group + .service-group {
   margin-block-start: var(--space-2xl);
 }
 
-.services__top + .service-group {
-  margin-block-start: 0;
+.pillars {
+  display: grid;
+  gap: var(--space-lg);
 }
 
-.service-group__label {
-  font-size: var(--t-xs);
-  font-weight: 400;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--text-on-dark-muted);
-  margin-block-end: var(--space-sm);
+.pillar {
+  border-top: 1px solid var(--color-accent);
+  padding-block-start: var(--space-md);
 }
 
-/* Two-register ledger — the three onchain services (the reason a
-   protocol founder is on this page) read as full-width ledger rows
-   with oversized numerals; the seven product services compress into
-   a ruled index; the aside is typeset as what it is: a footnote. */
-
-.service-group--onchain .service-list {
-  display: block;
-}
-
-.service-group--onchain .service-item {
-  grid-template-columns: clamp(4.5rem, 9vw, 7.5rem) 1fr;
-  border-top: 1px solid rgba(255, 246, 232, 0.08);
-  padding-block: var(--space-xl);
-}
-
-.service-group--onchain .service-item:last-child {
-  border-bottom: 1px solid rgba(255, 246, 232, 0.08);
-}
-
-.service-group--onchain .service-item__index {
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  font-weight: 300;
-  line-height: 0.85;
-  padding-top: 0;
-  color: color-mix(in srgb, var(--color-accent) 45%, transparent);
-}
-
-.service-group--onchain .service-item__title {
+.pillar__title {
+  font-family: var(--font-slogan);
   font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.service-group--product .service-item {
-  border-top: 1px solid rgba(255, 246, 232, 0.06);
-  padding-block: var(--space-lg);
-}
-
-.service-group--aside .service-list {
-  display: block;
-}
-
-.service-group--aside .service-item {
-  grid-template-columns: 1.25rem 1fr;
-  padding-block: var(--space-md);
-  border-top: 1px solid rgba(255, 246, 232, 0.06);
-}
-
-.service-group--aside .service-item__title {
-  font-size: var(--t-base);
-}
-
-.service-group--aside .service-item__desc {
-  font-size: var(--t-xs);
-}
-
-.service-item__dagger {
-  grid-column: 1;
-  grid-row: 1;
-  font-family: var(--font-mono);
+.pillar__desc {
   font-size: var(--t-sm);
-  color: var(--color-accent);
+  color: var(--text-on-dark);
+  margin-block-start: 0.75rem;
 }
 
 
 /* About */
 
 .about {
-  background-color: transparent;
   color: var(--color-dark-fg);
-  border-top: none;
-  border-bottom: none;
-}
-
-.about .section__label {
-  margin-block-end: var(--space-2xl);
-}
-
-.about__layout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--space-2xl);
-  align-items: start;
-}
-
-.about__lead {
-  font-size: var(--t-xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  max-width: 26ch;
 }
 
 .about__body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-lg);
+  color: var(--text-on-dark);
 }
 
-.about__body p {
-  font-size: var(--t-base);
-  color: var(--text-on-dark-muted);
-  line-height: var(--leading-base);
-  max-width: 52ch;
-}
-
-
-/* Origin — short narrative on the al-Kindi name, reads as a quiet
-   interlude between About and Team. Single narrow column, opening
-   paragraph weighted as a lead. */
+/* Origin — the story of the name, with the namesake's method running
+   beside it. */
 
 .origin {
-  background-color: transparent;
-  color: var(--color-dark-fg);
+  display: grid;
+  gap: var(--space-xl);
+  margin-block-start: var(--space-3xl);
 }
 
-.origin .section__label {
-  margin-block-end: var(--space-2xl);
-}
-
-.origin__layout {
-  display: flex;
-  flex-direction: column;
+.origin__story {
+  display: grid;
   gap: var(--space-md);
-  max-width: 60ch;
+  align-content: start;
 }
+
+.origin__story .group-label { margin-block-end: 0; }
 
 .origin__body {
-  font-size: var(--t-base);
   color: var(--text-on-dark);
-  line-height: 1.7;
-  max-width: unset;
-  text-shadow: var(--shadow-text-soft);
-}
-
-.origin__body:first-of-type {
-  font-size: var(--t-lg);
-  color: var(--text-on-dark-strong);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
 }
 
 
@@ -942,8 +938,8 @@ main {
 .freq-plate {
   position: relative;
   isolation: isolate;
-  margin-block-start: var(--space-2xl);
-  padding: var(--space-xl);
+  align-self: start;
+  padding: clamp(var(--space-md), 4vw, var(--space-xl));
   background:
     radial-gradient(120% 80% at 30% 20%, color-mix(in srgb, var(--color-accent) 6%, transparent) 0%, transparent 55%),
     linear-gradient(165deg, rgba(20, 17, 13, 0.72) 0%, rgba(5, 4, 3, 0.55) 100%);
@@ -1027,138 +1023,27 @@ main {
   justify-self: start;
 }
 
-@media (min-width: 48rem) {
-  .freq-plate {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    column-gap: var(--space-2xl);
-  }
-
-  .freq-plate__label,
-  .freq-plate__run {
-    grid-column: 1 / -1;
-  }
-}
-
-
-/* Team — cipher plates. Each member is a typographic dossier:
-   monogram, cipher index, locale tag, hairline crosshairs.
-   Pays tribute to al-Kindi's cryptographic legacy (see Origin).
-   Layout mirrors on the second card for editorial asymmetry. */
+/* Team — the two people behind the doors. */
 
 .team {
-  background-color: transparent;
   color: var(--color-dark-fg);
 }
 
-.team .section__label {
-  margin-block-end: var(--space-2xl);
-}
-
-.team__intro {
-  font-size: var(--t-2xl);
-  font-weight: 300;
-  letter-spacing: 0;
-  line-height: 1;
-  max-width: 16ch;
-  margin-block-end: var(--space-3xl);
-}
-
 .team__list {
-  padding-inline: var(--margin);
-  max-width: calc(var(--content-max) + var(--margin) * 2);
-  margin-inline: auto;
-}
-
-.team__member {
   display: grid;
-  grid-template-columns: 44% 1fr;
-  gap: clamp(var(--space-lg), 5vw, var(--space-3xl));
-  padding-block: var(--space-3xl);
-  position: relative;
-  align-items: stretch;
+  gap: var(--space-xl) var(--space-2xl);
 }
 
-.team__member + .team__member {
-  border-top: 1px solid rgba(255, 246, 232, 0.06);
-}
-
-/* Mirror the second card: info-left, plate-right. Creates the
-   alternating editorial rhythm that two photo-portrait cards alone
-   couldn't carry. */
-.team__member--partner {
-  grid-template-columns: 1fr 44%;
-}
-
-.team__member--partner .team__plate {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.team__member--partner .team__info {
-  grid-column: 1;
-  grid-row: 1;
-  align-items: flex-end;
-  text-align: right;
-}
-
-.team__member--partner .team__name,
-.team__member--partner .team__bio,
-.team__member--partner .team__role {
-  margin-inline-start: auto;
-}
-
-.team__member--partner .team__links {
-  justify-content: flex-end;
-}
-
-.team__member--partner .team__role::before {
-  display: none;
-}
-
-.team__member--partner .team__role::after {
-  content: '';
-  display: inline-block;
-  width: 1.5rem;
-  height: 1px;
-  background-color: currentColor;
-  flex-shrink: 0;
-}
-
-
-/* Plate — the typographic dossier replacing the photo placeholder.
-   Background blends warm night tones with a subtle pattern echo. */
-
-.team__plate {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(120% 80% at 30% 20%, rgba(252, 187, 30, 0.10) 0%, transparent 55%),
-    radial-gradient(110% 90% at 85% 95%, rgba(40, 30, 22, 0.45) 0%, transparent 60%),
-    linear-gradient(165deg, #14110d 0%, #0a0907 55%, #050403 100%);
-  border: 1px solid rgba(255, 246, 232, 0.06);
-  padding: clamp(var(--space-md), 2.4vw, var(--space-xl));
+.member {
   display: grid;
-  grid-template-rows: auto 1fr;
-  transition: border-color 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  gap: var(--space-lg);
+  align-items: center;
 }
 
-.team__plate::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 0;
+.member .door {
+  width: min(60%, 14rem);
 }
 
-.team__member:hover .team__plate {
-  border-color: rgba(255, 246, 232, 0.14);
-}
 
 /* Crosshair frame — registration marks at the four corners. Reads
    as drafting/blueprint, ties the plate to the technical half of
@@ -1207,17 +1092,7 @@ main {
    plate being registered on the press. Hidden state is scoped under
    .reveal-enabled so the no-JS path keeps static corners. The contact
    plate's corners instead draw when the proof line finishes cracking
-   (.contact--proved, set by scripts/site.js). On hover the frame seats
-   inward against the content. */
-.plate-frame {
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.work-item:hover .plate-frame,
-.team__member:hover .team__plate .plate-frame {
-  transform: scale(0.985);
-}
-
+   (.contact--proved, set by scripts/site.js). */
 .plate-corner--tl::before,
 .plate-corner--bl::before { transform-origin: left; }
 .plate-corner--tr::before,
@@ -1253,175 +1128,6 @@ main {
 .reveal-enabled :is(.reveal.is-visible, .contact--proved .contact__plate) .plate-corner--br::after  { transition-delay: 0.75s; }
 .reveal-enabled :is(.reveal.is-visible, .contact--proved .contact__plate) .plate-corner--bl::before { transition-delay: 0.81s; }
 .reveal-enabled :is(.reveal.is-visible, .contact--proved .contact__plate) .plate-corner--bl::after  { transition-delay: 0.87s; }
-
-/* Locale tag — top-right, muted caps. */
-.team__locale {
-  grid-row: 1;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  font-weight: 400;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: rgba(255, 246, 232, 0.55);
-  align-self: start;
-  justify-self: end;
-  text-align: right;
-}
-
-/* Monogram — the centerpiece. Single letter, light weight,
-   centered with slight optical offset for visual tension. */
-.team__monogram {
-  grid-row: 2;
-  z-index: 2;
-  font-family: var(--font-slogan);
-  font-size: clamp(8rem, 16vw, 16rem);
-  font-weight: 300;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: rgba(255, 246, 232, 0.96);
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
-  align-self: center;
-  justify-self: center;
-  transform: translateY(-0.05em);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-              letter-spacing 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  user-select: none;
-}
-
-.team__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.team__member:hover .team__photo {
-  transform: scale(1.02);
-}
-
-.team__member:hover .team__monogram {
-  transform: translateY(-0.08em);
-  letter-spacing: -0.03em;
-}
-
-/* Info — role, name, bio, links. Justified to bottom of plate
-   so the name baseline aligns with the monogram. */
-
-.team__info {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-block-end: var(--space-md);
-}
-
-.team__role {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--t-xs);
-  font-weight: 400;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-block-end: var(--space-md);
-}
-
-.team__role::before {
-  content: '';
-  display: inline-block;
-  width: 1.5rem;
-  height: 1px;
-  background-color: currentColor;
-  flex-shrink: 0;
-}
-
-.team__name {
-  font-size: var(--t-2xl);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
-  margin-block-end: var(--space-lg);
-  color: rgba(255, 246, 232, 0.98);
-}
-
-.team__bio {
-  font-size: var(--t-sm);
-  color: rgba(255, 246, 232, 0.62);
-  line-height: var(--leading-base);
-  padding-block-start: var(--space-sm);
-  max-width: 52ch;
-}
-
-.team__links,
-.work-item__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-lg);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  padding-block-start: var(--space-lg);
-}
-
-.work-item__links {
-  padding-block-start: var(--space-sm);
-  gap: var(--space-sm) var(--space-lg);
-}
-
-.team__link,
-.work-item__link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: lowercase;
-  color: rgba(255, 246, 232, 0.65);
-  text-decoration: none;
-  padding-block-end: 2px;
-  border-bottom: 1px solid rgba(255, 246, 232, 0.14);
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-
-/* Long repository URLs must be able to break mid-string, or their
-   min-content width pushes the whole card past narrow viewports. */
-.team__link-text,
-.work-item__link-text {
-  overflow-wrap: anywhere;
-}
-
-.team__link-mark,
-.work-item__link-mark {
-  display: inline-block;
-  font-size: 0.85em;
-  transform: translateY(-0.05em);
-  transition: transform 0.25s ease;
-  color: var(--color-accent);
-  opacity: 0.7;
-}
-
-.team__link:hover,
-.team__link:focus-visible,
-.work-item__link:hover,
-.work-item__link:focus-visible {
-  color: rgba(255, 246, 232, 0.98);
-  border-color: var(--color-accent);
-  outline: none;
-}
-
-.team__link:hover .team__link-mark,
-.team__link:focus-visible .team__link-mark,
-.work-item__link:hover .work-item__link-mark,
-.work-item__link:focus-visible .work-item__link-mark {
-  transform: translate(0.15em, -0.2em);
-  opacity: 1;
-}
-
 
 /* Contact — the framed close. The whole block sits inside one last
    registration-corner plate over the most opened scrim (where the
@@ -1620,55 +1326,55 @@ main {
     font-size: 17px;
   }
 
-  .work__lead,
-  .services__lead {
-    font-size: var(--t-2xl);
+  .arcade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .team__intro {
-    font-size: var(--t-4xl);
+  .ledger__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
   }
 
-  .team__name {
-    font-size: var(--t-3xl);
+  .ledger__links { grid-column: 2; }
+
+  .pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .about__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .arcade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .origin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+
+  .member {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .member .door { width: 100%; }
 }
 
 @media (min-width: 80rem) {
   html {
     font-size: 18px;
-  }
-
-  .service-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-2xl);
-  }
-
-  .service-group--product .service-list {
-    position: relative;
-  }
-
-  .service-group--product .service-list::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: rgba(255, 246, 232, 0.06);
-  }
-
-  .work-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .team__intro {
-    font-size: 5rem;
-  }
-
-  .team__name {
-    font-size: var(--t-4xl);
   }
 }
 
@@ -1678,12 +1384,13 @@ main {
     --space-3xl: 5rem;
   }
 
+  html { scroll-padding-top: 5.5rem; }
+
   /* Feathers wider than the 5rem section padding would overlap the
      reading column on small screens. */
-  #work,
+  #projects,
   #services,
   .about,
-  .origin,
   .team,
   .contact {
     --scrim-feather: 4rem;
@@ -1705,114 +1412,33 @@ main {
     top: var(--space-md);
   }
 
+  /* Logo and languages on the first line, the five links on the second. */
+  .header--scrolled {
+    flex-wrap: wrap;
+    padding-block: 0.6rem 0.25rem;
+  }
+
+  .header--scrolled .lang-switch { margin-inline-end: 0; }
+
+  .header--scrolled .lang-switch__item { padding-block: 0.25rem; }
+
+  .header--scrolled .nav { flex-basis: 100%; }
+
+  .header--scrolled .nav__links {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .header--scrolled .nav__link { letter-spacing: 0.02em; }
+
+  .header--scrolled .nav__arrow { display: none; }
+
   .hero__content {
     gap: var(--space-md);
     padding-block: var(--space-2xl) var(--space-xl);
   }
 
-  .service-item {
-    grid-template-columns: 1fr;
-    gap: var(--space-sm);
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-
-  .service-item__index,
-  .service-item__title,
-  .service-item__desc {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .service-item__index {
-    padding-top: 0;
-  }
-
-  /* The oversized numeral IS the ledger event; keep it beside the
-     title even on phones instead of stacking it. Same for the
-     footnote dagger. */
-  .service-group--onchain .service-item {
-    grid-template-columns: clamp(3.5rem, 14vw, 5rem) 1fr;
-  }
-
-  .service-group--onchain .service-item__index,
-  .service-item__dagger {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .service-group--onchain .service-item__title {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .service-group--onchain .service-item__desc {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .service-group--aside .service-item {
-    grid-template-columns: 1.25rem 1fr;
-  }
-
-  .service-group--aside .service-item__title {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .service-group--aside .service-item__desc {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .team__member,
-  .team__member--partner {
-    grid-template-columns: 1fr;
-    padding-block: var(--space-2xl);
-    gap: var(--space-lg);
-  }
-
-  .team__member--partner .team__plate {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .team__member--partner .team__info {
-    grid-column: 1;
-    grid-row: 2;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .team__member--partner .team__name,
-  .team__member--partner .team__bio,
-  .team__member--partner .team__role {
-    margin-inline-start: 0;
-  }
-
-  .team__member--partner .team__links {
-    justify-content: flex-start;
-  }
-
-  .team__member--partner .team__role::after { display: none; }
-
-  .team__member--partner .team__role::before {
-    content: '';
-    display: inline-block;
-    width: 1.5rem;
-    height: 1px;
-    background-color: currentColor;
-    flex-shrink: 0;
-  }
-
-  .team__plate {
-    aspect-ratio: 5 / 4;
-  }
-
-  .team__monogram {
-    font-size: clamp(7rem, 28vw, 12rem);
-  }
-
+  .project { align-items: start; }
 }
 
 
