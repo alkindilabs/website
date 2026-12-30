@@ -13,7 +13,7 @@ The studio works between Lisbon and Istanbul. Legal entity: Alkindi, Unipessoal 
 - [Spectra](https://spectra.alkindi.workers.dev/): Our own. A real-time audio spectrum analyzer in the browser.
 - [Alpenstock](https://alpenstock.pages.dev/): Our own. Measures your wealth against scarce assets such as gold and bitcoin.
 - [amortizing.loan](https://amortizing.loan/): Our own. Shows whether a loan helps or hurts you once inflation is counted.
-- Tabiya: Our own, in development. Chess game review for the Mac.
+- [Firzan](https://firzan.alkindi.pt/): Our own, in development. Chess game review for the Mac.
 - Certified True: Our own, in development. A document-inspection game for Steam.
 - [Octant](https://octant.app/): For Golem Foundation. Public goods funding contracts, design through deployment. Deployed to mainnet.
 - [Kleros](https://kleros.io/): For Cooperative Kleros. Arbitration contracts and fullstack implementation. Deployed to mainnet.
