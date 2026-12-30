@@ -729,7 +729,7 @@
   // X-Robots-Tag header, the robots meta tag), never restated here, so
   // they cannot drift from the real settings. A block at the network
   // edge that targets bots by identity is not visible from a browser.
-  const SITE_VERSION = '2.3.1';
+  const SITE_VERSION = '2.3.2';
   const ROBOTS_URL = '/robots.txt';
   const STATUS_TIMEOUT_MS = 8000;
   const HTTP_TOO_MANY_REQUESTS = 429;
