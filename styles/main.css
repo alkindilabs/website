@@ -128,6 +128,11 @@ button { cursor: pointer; }
 
   --hairline:   rgba(255, 246, 232, 0.10);
 
+  /* Window words — the tallest they get; the lead beside them may
+     leave less room. */
+  --word-height: clamp(5rem, 16vw, 13rem);
+  --word-zoom:   calc(var(--word-height) * 6.5);
+
   /* Height of the full-width mural: every asset is 1536 × 2741. */
   --mural-height: calc(100vw * 2741 / 1536 + 1px);
 
@@ -624,10 +629,44 @@ a {
 /* Section top — label over a lead set in the hero's slogan face. */
 
 .section__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  position: relative;
+  display: grid;
+  /* The cap keeps a third of the row for the window word. */
+  grid-template-columns: fit-content(66%) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-xl);
   margin-block-end: var(--space-2xl);
+}
+
+/* Window words — one Arabic word per section, cut through the dark to
+   the lit mural behind it, as the doors are. Decorative: each restates
+   its section's label, so it is hidden from assistive technology. */
+
+.window-word {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  place-self: center end;
+  width: min(100%, var(--word-height) * var(--word-ratio));
+  aspect-ratio: var(--word-ratio);
+  background: var(--mural-image) var(--word-view) / var(--word-zoom) auto no-repeat;
+  -webkit-mask: var(--word-shape) center / contain no-repeat;
+  mask: var(--word-shape) center / contain no-repeat;
+  filter: brightness(1.25) saturate(1.1);
+  pointer-events: none;
+}
+
+.window-word--works   { --word-shape: url('../assets/calligraphy/works.svg'); --word-ratio: calc(2124 / 886); --word-view: 60% 22%; }
+.window-word--craft   { --word-shape: url('../assets/calligraphy/craft.svg'); --word-ratio: calc(1862 / 836); --word-view: 30% 25%; }
+.window-word--wisdom  { --word-shape: url('../assets/calligraphy/wisdom.svg'); --word-ratio: calc(1446 / 912); --word-view: 70% 24%; }
+.window-word--company { --word-shape: url('../assets/calligraphy/company.svg'); --word-ratio: calc(1753 / 1198); --word-view: 40% 26%; }
+.window-word--welcome { --word-shape: url('../assets/calligraphy/welcome.svg'); --word-ratio: calc(1505 / 963); --word-view: 66% 24%; }
+
+/* Contact has no section top, so its word hangs in the plate's corner,
+   above the heading. */
+.contact__plate .window-word {
+  --word-height: 8rem;
+  position: absolute;
+  top: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  right: clamp(var(--space-lg), 5vw, var(--space-3xl));
 }
 
 .section__lead {
@@ -1380,6 +1419,25 @@ a {
   :root {
     --margin: 1.25rem;
     --space-3xl: 5rem;
+  }
+
+  /* Phones: each word sits on the label's line, above the lead. */
+  .section__top { grid-template-columns: 1fr; }
+
+  .window-word,
+  .contact__plate .window-word {
+    --word-height: 4.25rem;
+    position: absolute;
+    grid-area: auto;
+    top: auto;
+    right: 0;
+    bottom: calc(100% - 1.5rem);
+  }
+
+  .contact__plate .window-word {
+    top: 1.75rem;
+    right: var(--space-lg);
+    bottom: auto;
   }
 
   html { scroll-padding-top: 5.5rem; }
