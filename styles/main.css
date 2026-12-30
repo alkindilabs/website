@@ -420,6 +420,8 @@ a {
 .contact {
   --scrim-alpha: 0.92;
   --scrim-feather: 5rem;
+  --scrim-fade-out: var(--scrim-feather);
+  --scrim-overlap: 0px;
   --scrim-warmth: 0%;
   --scrim-color: color-mix(
     in srgb,
@@ -433,9 +435,17 @@ a {
 
 #projects { --scrim-alpha: 0.90; }
 #services { --scrim-alpha: 0.91; }
-.about   { --scrim-alpha: 0.86; --scrim-feather: 8rem; --scrim-warmth: 2%; }
+.about   { --scrim-alpha: 0.86; --scrim-warmth: 2%; }
 .team    { --scrim-alpha: 0.93; }
-.contact { --scrim-alpha: 0.72; --scrim-feather: 9rem; --scrim-warmth: 3%; }
+.contact { --scrim-alpha: 0.72; --scrim-fade-out: 8rem; --scrim-warmth: 3%; }
+
+/* Cross-fades — from Services down the page runs past the end of the
+   body mural, so a crop that fades out there fades to black. Instead
+   each crop holds to its bottom edge and the next one starts a feather
+   early, fading in over it. The feather must not exceed the section
+   padding, or the overlap would cover text. */
+#services, .about, .team { --scrim-fade-out: 0px; }
+.about, .team, .contact  { --scrim-overlap: var(--scrim-feather); }
 
 #projects::before,
 #services::before,
@@ -444,37 +454,37 @@ a {
 .contact::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--scrim-overlap) * -1) 0 0;
   background-color: var(--scrim-color);
   background-repeat: no-repeat;
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
     black var(--scrim-feather),
-    black calc(100% - var(--scrim-feather)),
+    black calc(100% - var(--scrim-fade-out)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
     black var(--scrim-feather),
-    black calc(100% - var(--scrim-feather)),
+    black calc(100% - var(--scrim-fade-out)),
     transparent 100%
   );
   z-index: -1;
   pointer-events: none;
 }
 
-/* The mural returns on purpose — Services, About and Contact carry their own
-   deliberate crops of the same mural under their scrims (the crystal
-   garden behind the ledger, dense geometry behind the lore, a calmer
-   dawn behind the close). The crop
-   rides the scrim's ::before under the same feathered mask, so it
-   fades to the body mural at the seams instead of cutting against it.
+/* The mural returns on purpose — Services, About, Team and Contact carry
+   their own deliberate crops of the same mural under their scrims (the
+   crystal garden behind the ledger, dense geometry behind the lore, a
+   calmer dawn behind the close). The crop rides the scrim's ::before
+   under the same mask, so it blends into its neighbours at the seams.
    Same artwork, recropped; the asset is the exact file already in
    cache from the body background at every breakpoint. */
 #services::before,
 .about::before,
+.team::before,
 .contact::before {
   background-image:
     linear-gradient(var(--scrim-color), var(--scrim-color)),
@@ -483,8 +493,25 @@ a {
 }
 
 #services::before { background-position: 0 0, center 100%; }
-.about::before  { background-position: 0 0, center 30%; }
-.contact::before { background-position: 0 0, center 75%; }
+.contact::before { background-position: 0 0, center 80%; }
+
+/* Crops are placed so that no blend cuts through a figure: About opens
+   on the mural's top edge, which keeps the crescent whole below the
+   blend, Team is zoomed in on bare dunes, and Contact starts below the
+   archway. */
+.about::before { background-position: 0 0, 12% 0; }
+.team::before  { background-size: auto, auto 300%; background-position: 0 0, 32% 46%; }
+
+@media (min-width: 48rem) {
+  .team::before { background-size: auto, 170% auto; background-position: 0 0, 40% 60%; }
+  .contact::before { background-size: auto, 130% auto; }
+}
+
+@media (min-width: 64rem) {
+  .about::before { background-size: auto, 112% auto; }
+  .team::before { background-position: 0 0, 40% 45%; }
+  .contact::before { background-size: auto, cover; }
+}
 
 
 /* Grain / noise overlay */
@@ -1366,6 +1393,8 @@ a {
   .contact {
     --scrim-feather: 4rem;
   }
+
+  .contact { --scrim-fade-out: 4rem; }
 
   .site-header {
     padding: var(--space-md);
