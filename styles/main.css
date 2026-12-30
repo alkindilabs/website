@@ -131,7 +131,6 @@ button { cursor: pointer; }
   /* Window words — the tallest they get; the lead beside them may
      leave less room. */
   --word-height: clamp(5rem, 16vw, 13rem);
-  --word-zoom:   calc(var(--word-height) * 6.5);
 
   /* Height of the full-width mural: every asset is 1536 × 2741. */
   --mural-height: calc(100vw * 2741 / 1536 + 1px);
@@ -428,6 +427,15 @@ a {
   --scrim-fade-out: var(--scrim-feather);
   --scrim-overlap: 0px;
   --scrim-warmth: 0%;
+  /* The mural behind the section, shared by the backdrop and the window
+     word carved through it. It is hung so that one lit point of the
+     mural, --lit-x and --lit-y (fractions of the mural's width), lies
+     behind the word's centre; the clamps keep its edges out of sight. */
+  --crop-size: var(--crop-width) auto;
+  --crop-position:
+    clamp(100vw - var(--crop-width), 100vw - var(--word-x) - var(--lit-x) * var(--crop-width), 0px)
+    min(0px, var(--word-y) - var(--lit-y) * var(--crop-width));
+  --word-x: calc(12rem + max(3rem, (100vw - var(--content-max)) / 2));
   --scrim-color: color-mix(
     in srgb,
     var(--color-accent) var(--scrim-warmth),
@@ -480,13 +488,13 @@ a {
   pointer-events: none;
 }
 
-/* The mural returns on purpose — Services, About, Team and Contact carry
-   their own deliberate crops of the same mural under their scrims (the
-   crystal garden behind the ledger, dense geometry behind the lore, a
-   calmer dawn behind the close). The crop rides the scrim's ::before
-   under the same mask, so it blends into its neighbours at the seams.
-   Same artwork, recropped; the asset is the exact file already in
-   cache from the body background at every breakpoint. */
+/* Every section carries its own crop of the same mural under its scrim:
+   the lit dunes for Projects, the crystal garden low behind the ledger,
+   the archway for About, bare dunes for Team and a calmer dawn behind
+   the close. The crop rides the scrim's ::before under the same mask,
+   so it blends into its neighbours at the seams. The asset is the exact
+   file already in cache from the body background at every breakpoint. */
+#projects::before,
 #services::before,
 .about::before,
 .team::before,
@@ -494,28 +502,27 @@ a {
   background-image:
     linear-gradient(var(--scrim-color), var(--scrim-color)),
     var(--mural-image);
-  background-size: auto, cover;
+  background-size: auto, var(--crop-size);
+  background-position: 0 0, var(--crop-position);
 }
 
-#services::before { background-position: 0 0, center 100%; }
-.contact::before { background-position: 0 0, center 80%; }
+#projects { --crop-width: max(100vw, 80rem);  --lit-x: 0.78; --lit-y: 0.61; --word-y: 14rem; }
+#services { --crop-width: max(100vw, 110rem); --lit-x: 0.80; --lit-y: 0.55; --word-y: 14rem; }
+.about    { --crop-width: max(112vw, 100rem); --lit-x: 0.72; --lit-y: 0.46; --word-y: 19rem; }
+.team     { --crop-width: max(175vw, 90rem);  --lit-x: 0.47; --lit-y: 0.62; --word-y: 19rem; }
+.contact  { --crop-width: max(100vw, 80rem);  --lit-x: 0.83; --lit-y: 1.09; --word-y: 20rem; }
 
-/* Crops are placed so that no blend cuts through a figure: About opens
-   on the mural's top edge, which keeps the crescent whole below the
-   blend, Team is zoomed in on bare dunes, and Contact starts below the
-   archway. */
-.about::before { background-position: 0 0, 12% 0; }
-.team::before  { background-size: auto, auto 300%; background-position: 0 0, 32% 46%; }
-
-@media (min-width: 48rem) {
-  .team::before { background-size: auto, 170% auto; background-position: 0 0, 40% 60%; }
-  .contact::before { background-size: auto, 130% auto; }
-}
-
-@media (min-width: 64rem) {
-  .about::before { background-size: auto, 112% auto; }
-  .team::before { background-position: 0 0, 40% 45%; }
-  .contact::before { background-size: auto, cover; }
+/* Projects and Services can outrun the mural on small screens; there its
+   bottom edge sinks into the night, as the body's does. */
+#projects::before,
+#services::before {
+  --mural-end: calc(var(--crop-width) * 2741 / 1536 + min(0px, var(--word-y) - var(--lit-y) * var(--crop-width)));
+  background-image:
+    linear-gradient(var(--scrim-color), var(--scrim-color)),
+    linear-gradient(to bottom, transparent calc(var(--mural-end) - 20rem), var(--color-night) var(--mural-end)),
+    var(--mural-image);
+  background-size: auto, auto, var(--crop-size);
+  background-position: 0 0, 0 0, var(--crop-position);
 }
 
 
@@ -629,7 +636,6 @@ a {
 /* Section top — label over a lead set in the hero's slogan face. */
 
 .section__top {
-  position: relative;
   display: grid;
   /* The cap keeps a third of the row for the window word. */
   grid-template-columns: fit-content(66%) minmax(0, 1fr);
@@ -637,9 +643,13 @@ a {
   margin-block-end: var(--space-2xl);
 }
 
-/* Window words — one Arabic word per section, cut through the dark to
-   the lit mural behind it, as the doors are. Decorative: each restates
-   its section's label, so it is hidden from assistive technology. */
+/* Window words — one Arabic word per section, cut through the scrim to
+   the mural behind it, so every stroke runs on across the letter edges.
+   The word is only a mask: its ::before is laid over the whole section
+   backdrop with the same crop, which needs every box between the two to
+   stay free of position, transform and filter (each would become the
+   ::before's containing block). Decorative: each restates its section's
+   label, so it is hidden from assistive technology. */
 
 .window-word {
   grid-column: 2;
@@ -647,26 +657,30 @@ a {
   place-self: center end;
   width: min(100%, var(--word-height) * var(--word-ratio));
   aspect-ratio: var(--word-ratio);
-  background: var(--mural-image) var(--word-view) / var(--word-zoom) auto no-repeat;
   -webkit-mask: var(--word-shape) center / contain no-repeat;
   mask: var(--word-shape) center / contain no-repeat;
-  filter: brightness(1.25) saturate(1.1);
   pointer-events: none;
 }
 
-.window-word--works   { --word-shape: url('../assets/calligraphy/works.svg'); --word-ratio: calc(2124 / 886); --word-view: 60% 22%; }
-.window-word--craft   { --word-shape: url('../assets/calligraphy/craft.svg'); --word-ratio: calc(1862 / 836); --word-view: 30% 25%; }
-.window-word--wisdom  { --word-shape: url('../assets/calligraphy/wisdom.svg'); --word-ratio: calc(1446 / 912); --word-view: 70% 24%; }
-.window-word--company { --word-shape: url('../assets/calligraphy/company.svg'); --word-ratio: calc(1753 / 1198); --word-view: 40% 26%; }
-.window-word--welcome { --word-shape: url('../assets/calligraphy/welcome.svg'); --word-ratio: calc(1505 / 963); --word-view: 66% 24%; }
-
-/* Contact has no section top, so its word hangs in the plate's corner,
-   above the heading. */
-.contact__plate .window-word {
-  --word-height: 8rem;
+.window-word::before {
+  content: '';
   position: absolute;
-  top: clamp(var(--space-lg), 5vw, var(--space-2xl));
-  right: clamp(var(--space-lg), 5vw, var(--space-3xl));
+  inset: calc(var(--scrim-overlap) * -1) 0 0;
+  background: var(--mural-image) var(--crop-position) / var(--crop-size) no-repeat;
+}
+
+.window-word--works   { --word-shape: url('../assets/calligraphy/works.svg'); --word-ratio: calc(2124 / 886); }
+.window-word--craft   { --word-shape: url('../assets/calligraphy/craft.svg'); --word-ratio: calc(1862 / 836); }
+.window-word--wisdom  { --word-shape: url('../assets/calligraphy/wisdom.svg'); --word-ratio: calc(1446 / 912); }
+.window-word--company { --word-shape: url('../assets/calligraphy/company.svg'); --word-ratio: calc(1753 / 1198); }
+.window-word--welcome { --word-shape: url('../assets/calligraphy/welcome.svg'); --word-ratio: calc(1505 / 963); }
+
+/* Contact has no section top, so its word floats in the corner of the
+   plate, above the heading. */
+.contact .window-word {
+  --word-height: 8rem;
+  float: right;
+  margin: clamp(var(--space-lg), 5vw, var(--space-2xl)) clamp(var(--space-lg), 5vw, var(--space-3xl)) 0 0;
 }
 
 .section__lead {
@@ -1345,6 +1359,19 @@ a {
   transform: translateY(0);
 }
 
+/* A transform would cut a window word loose from the mural, so around
+   the words only the text rises. */
+.reveal-enabled :is(.section__top, .window-word).reveal { transform: none; }
+
+.reveal-enabled .section__top > :is(.section__label, .section__lead) {
+  transform: translateY(52px);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-enabled .section__top.is-visible > :is(.section__label, .section__lead) {
+  transform: translateY(0);
+}
+
 .reveal-enabled .reveal-delay-1 { transition-delay: 0.08s; }
 .reveal-enabled .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-enabled .reveal-delay-3 { transition-delay: 0.24s; }
@@ -1422,23 +1449,25 @@ a {
   }
 
   /* Phones: each word sits on the label's line, above the lead. */
-  .section__top { grid-template-columns: 1fr; }
+  #projects, #services, .about, .team, .contact { --word-x: 6rem; }
+  #projects, #services { --word-y: 4rem; }
+  .about, .team { --word-y: 8rem; }
+  .contact { --word-y: 13rem; }
+
+  .section__top { column-gap: var(--space-md); }
+
+  .section__lead { grid-column: 1 / -1; }
 
   .window-word,
-  .contact__plate .window-word {
-    --word-height: 4.25rem;
-    position: absolute;
-    grid-area: auto;
-    top: auto;
-    right: 0;
-    bottom: calc(100% - 1.5rem);
+  .contact .window-word { --word-height: 4.25rem; }
+
+  .section__top .window-word {
+    grid-row: 1;
+    align-self: end;
+    margin-block-start: -4rem;
   }
 
-  .contact__plate .window-word {
-    top: 1.75rem;
-    right: var(--space-lg);
-    bottom: auto;
-  }
+  .contact .window-word { margin: 1.75rem var(--space-lg) 0 0; }
 
   html { scroll-padding-top: 5.5rem; }
 
