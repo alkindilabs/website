@@ -225,7 +225,7 @@
   //    dictionary so translatable nodes never stay blank.
 
   const DICT_CACHE_PREFIX = 'alkindi-i18n:';
-  const DICT_CACHE_VERSION = 'v22';
+  const DICT_CACHE_VERSION = 'v23';
   const DICT_TIMEOUT_VISIBLE_MS = 8000;
   const DICT_RETRY_MAX = 2;
   const DICT_RETRY_BACKOFF_MS = 250;
@@ -729,7 +729,7 @@
   // X-Robots-Tag header, the robots meta tag), never restated here, so
   // they cannot drift from the real settings. A block at the network
   // edge that targets bots by identity is not visible from a browser.
-  const SITE_VERSION = '2.2.0';
+  const SITE_VERSION = '2.3.0';
   const ROBOTS_URL = '/robots.txt';
   const STATUS_TIMEOUT_MS = 8000;
   const HTTP_TOO_MANY_REQUESTS = 429;
