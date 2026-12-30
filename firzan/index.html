@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firzan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Firzan reviews your own Lichess and Chess.com games on your Mac: Stockfish finds the moves that cost you, and you play them again.">
+<meta name="theme-color" content="#2d4f9e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#start"><img src="icon.svg" alt="" width="44" height="44">Firzan</a>
+  <nav aria-label="Page">
+    <a href="#review">The review</a>
+    <a href="#plans">Plans</a>
+    <a href="#needs">Requirements</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="wrap hero-grid">
+    <div class="pitch">
+      <h1>Find the move that lost the game, then play it again</h1>
+      <p>Firzan reviews your own Lichess and Chess.com games on your Mac. Stockfish finds what each move cost you, and a coach can put it into words.</p>
+      <p><a class="buy" href="#plans">See the plans</a></p>
+    </div>
+    <figure class="demo">
+      <div class="board" id="board" role="img" aria-label="Chessboard"></div>
+      <figcaption>
+        <p id="say" aria-live="polite"></p>
+        <div class="steps">
+          <button type="button" id="back">Back</button>
+          <button type="button" id="next">Play the move</button>
+          <button type="button" id="retry">Try castling instead</button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="review">
+  <h2>A review marks the moves that mattered</h2>
+  <p class="lead">Every position is searched to depth 30. Each move is judged by how much of your expected score it gave away.</p>
+  <ul class="marks">
+    <li><img src="marks/inaccuracy.svg" alt="">Inaccuracy</li>
+    <li><img src="marks/mistake.svg" alt="">Mistake</li>
+    <li><img src="marks/blunder.svg" alt="">Blunder</li>
+    <li><img src="marks/missed-chance.svg" alt="">Missed chance</li>
+    <li><img src="marks/only-move.svg" alt="">Only move</li>
+    <li><img src="marks/sacrifice.svg" alt="">Sacrifice</li>
+  </ul>
+  <div class="parts">
+    <div><h3>Critical moments</h3><p>Up to six turning points, each with the line you played and the line you could have played.</p></div>
+    <div><h3>Retry</h3><p>Step back to a position, try another move and see it graded against the engine.</p></div>
+    <div><h3>Blunder check</h3><p>Only the blunders, each with the engine’s choice, in about a sixth of a full review’s engine time.</p></div>
+    <div><h3>Training</h3><p>Your own mistakes come back as exercises after 1, 2, 4, 8 and 16 days.</p></div>
+  </div>
+</section>
+
+<section class="coach">
+  <div class="wrap coach-grid">
+    <h2>The coach explains. The engine decides.</h2>
+    <div>
+      <p>Connect a language model and it comments on your review and answers questions beside it. Everything it says about the game is checked against the engine’s findings before you see it.</p>
+      <p>Use a model that runs on your Mac, or the Claude or OpenAI API with your own key. The key stays in your macOS Keychain. The coach is optional.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="plans">
+  <h2>Plans</h2>
+  <div class="plans">
+    <article class="basic">
+      <h3>Basic</h3>
+      <p class="price">€0.99 a month or €7.99 a year</p>
+      <p>Free for the first 7 days. Prices outside the euro area can differ.</p>
+      <p>The whole app. Reviews run on your own Mac, as many as you like.</p>
+      <p><strong>Reviews need a Mac with at least 64 GB of memory.</strong> See <a href="#needs">what works with less</a>.</p>
+      <p><button class="buy" type="button" disabled>Coming to the Mac App Store</button></p>
+    </article>
+    <article>
+      <h3>Server reviews</h3>
+      <p class="price">Planned</p>
+      <p>Everything in Basic, and our server does the engine work, so a review needs neither the memory nor the time of your Mac. We will build it if enough people want it.</p>
+      <p><a class="buy" href="mailto:support.firzan@alkindi.pt?subject=Firzan%20server%20reviews%20waitlist&amp;body=Please%20add%20me%20to%20the%20waitlist%20for%20Firzan%20server%20reviews.">Join the waitlist by email</a></p>
+      <p class="small">Or write to support.firzan@alkindi.pt yourself. We use your address only to write to you about server reviews, and delete it when you ask. See the <a href="privacy.html">privacy policy</a>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="needs" id="needs">
+  <div class="wrap needs-grid">
+    <h2>What your Mac needs</h2>
+    <dl>
+      <div><dt>Chip</dt><dd>Apple silicon</dd></div>
+      <div><dt>System</dt><dd>macOS 13 or later</dd></div>
+      <div><dt>Memory for reviews</dt><dd>64 GB or more</dd></div>
+    </dl>
+    <p>Full reviews, blunder checks and graded retries need this much. Training and the coach work from finished reviews, so they need it too. With less memory, the subscription gives you only game fetching and live analysis with Stockfish.</p>
+  </div>
+</section>
+
+<section class="wrap" id="privacy">
+  <h2>What leaves your Mac</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">When</th><th scope="col">What is sent</th><th scope="col">To</th></tr></thead>
+    <tbody>
+      <tr><td>You fetch your games</td><td>Your username there and our support address</td><td>Lichess or Chess.com</td></tr>
+      <tr><td>You turn on the endgame tablebase</td><td>The position you are viewing</td><td>Lichess</td></tr>
+      <tr><td>You choose a hosted coach</td><td>The review’s facts and your questions</td><td>Anthropic or OpenAI</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Your games, reviews and training stay in one file on your Mac. The app sends no usage data.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>The firzan is the counsellor of Arabic chess, the piece that later became the queen. The board is drawn after a 9th-century lustre bowl, probably from Basra, now in <a href="https://www.metmuseum.org/art/collection/search/451117">the Metropolitan Museum</a>.</p>
+    <p>Firzan includes Stockfish, free software under the GNU GPL version 3, with one change of ours. <a href="https://github.com/alkindilabs/Stockfish/releases/tag/tabiya-sf_19-1">Get its source code</a>.</p>
+    <p>Firzan is made by <a href="https://www.alkindi.pt/">al-Kindi</a> in Lisbon and is not affiliated with Chess.com or Lichess. Questions: <a href="mailto:support.firzan@alkindi.pt">support.firzan@alkindi.pt</a>. <a href="privacy.html">Privacy policy</a> and <a href="terms.html">terms of use</a></p>
+  </div>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

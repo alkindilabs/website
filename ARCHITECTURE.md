@@ -1,5 +1,26 @@
 # Architecture Decisions
 
+## 2026-12-30 — The Firzan page lives here and deploys from git
+
+**Decision.** `firzan/` holds the page of the Firzan app. A second Cloudflare
+Pages project, connected to this repository, serves that folder at
+https://firzan.alkindi.pt, so a merge to `main` publishes it. The main site's
+`_redirects` sends `/firzan` there, so the page has one address.
+
+**Alternatives weighed.**
+- *Keep uploading a zip by hand:* rejected; no history, no review, and each
+  change needs someone at the dashboard. A direct-upload project can't be
+  switched to git later, hence the new project.
+- *A GitHub Action that uploads to the old project:* rejected; it needs a
+  Cloudflare API token stored in GitHub.
+- *Keep the page in the app's repository:* rejected; that repository is
+  private, so Cloudflare would need new access to it.
+- *Serve it at www.alkindi.pt/firzan:* rejected; the app and the App Store
+  listing link to firzan.alkindi.pt.
+
+**Consequences accepted.** Every push to `main` deploys both projects unless
+build watch paths limit them.
+
 ## 2026-12-29 — The console reports the version and crawler access
 
 **Decision.** On load, `scripts/site.js` prints the site version, whether

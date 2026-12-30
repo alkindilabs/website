@@ -1,0 +1,106 @@
+/* Cobalt and lustre from the app icon, copper red from the blunder mark. One theme on purpose. */
+@font-face{font-family:"Reem Kufi";font-weight:500;font-display:swap;src:url(fonts/reem-kufi-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url(fonts/readex-pro-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(fonts/readex-pro-latin-600.woff2) format("woff2")}
+:root{--cobalt:#2d4f9e;--deep:#1c356d;--white:#fff;--ink:#15203a;--soft:#4a5674;--lustre:#b88d54;--red:#a8262c;--line:#cfd6e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:400 17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","Readex Pro",system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance;word-spacing:.12em}
+h1{font-size:clamp(36px,4.6vw,58px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:24px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lustre);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section.wrap{padding-block:clamp(64px,9vw,112px)}
+.lead{margin-top:16px;color:var(--soft)}
+
+.top{position:absolute;inset-inline:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:18px;color:var(--white)}
+.brand{display:flex;align-items:center;gap:10px;font:500 26px "Reem Kufi",sans-serif;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{padding-block:10px;text-decoration:none;font-size:16px}
+nav a:hover{text-decoration:underline}
+
+.hero{background:var(--cobalt);color:var(--white);padding:128px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pitch{display:grid;gap:24px}
+.buy{display:inline-block;border:0;border-radius:4px;background:var(--white);color:var(--deep);font:600 17px "Readex Pro",sans-serif;padding:14px 26px;text-decoration:none;cursor:pointer}
+.buy:hover{background:#e6ecfa}
+.buy:disabled{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:default}
+
+.demo{margin:0}
+.board{position:relative;aspect-ratio:1;background:url(board.svg) center/100%;box-shadow:0 24px 60px #0e1d4299}
+.board img,.board i{position:absolute;width:11.905%;height:11.905%}
+.board img{transition:left .35s ease,top .35s ease}
+.board i{background:#2d4f9e59}
+.board img.mark{width:5.4%;height:5.4%;transition:none}
+figcaption{margin-top:20px}
+#say{min-height:3.2em}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.steps button{min-height:44px;padding:0 18px;border:2px solid #ffffff80;border-radius:4px;background:none;color:inherit;font:600 16px "Readex Pro",sans-serif;cursor:pointer}
+.steps button:hover:not(:disabled){border-color:var(--white)}
+.steps button:disabled{opacity:.45;cursor:default}
+#next{background:var(--deep);border-color:var(--deep)}
+
+.marks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;list-style:none;margin:48px 0 0;padding:0;font-weight:600;font-size:16px}
+.marks img{display:block;width:72px;height:72px;margin-bottom:12px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,88px);margin-top:64px;padding-top:48px;border-top:2px solid var(--line)}
+.parts p{margin-top:8px;color:var(--soft)}
+
+.coach{background:var(--red);color:var(--white);padding-block:clamp(64px,8vw,104px)}
+.coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,88px)}
+.coach p+p{margin-top:16px}
+
+.plans{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:40px}
+.plans article{display:grid;align-content:start;gap:12px;padding:clamp(28px,4vw,48px);border:2px solid var(--line);border-left:0}
+.plans .basic{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.price,dd{word-spacing:.12em}
+.price{font:500 clamp(28px,3vw,38px)/1.2 "Reem Kufi",sans-serif}
+.plans .buy{margin-top:12px}
+.plans article:not(.basic) .buy{background:var(--cobalt);color:var(--white)}
+.plans article:not(.basic) .buy:hover{background:var(--deep)}
+.plans .small{font-size:15px}
+
+.needs{background:#e8edf8;padding-block:clamp(64px,8vw,104px)}
+.needs-grid{display:grid;gap:36px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+dt{color:var(--soft)}
+dd{margin:4px 0 0;font:500 clamp(24px,3vw,36px)/1.15 "Reem Kufi",sans-serif}
+
+table{width:100%;margin-block:32px 24px;border-collapse:collapse;text-align:start}
+th,td{padding:14px 20px 14px 0;border-bottom:2px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--soft);font-weight:400}
+td:first-child{font-weight:600}
+
+footer{background:var(--deep);color:var(--white);padding-block:56px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);font-size:15px}
+
+@media(max-width:820px){
+  .top{position:static}
+  header.top{width:100%;padding-inline:20px;background:var(--cobalt)}
+  .hero{padding-top:32px}
+  .hero-grid,.coach-grid,.plans,.foot{grid-template-columns:minmax(0,1fr)}
+  .plans article{border-left:2px solid var(--line)}
+  .plans .basic{border-color:var(--cobalt)}
+  .marks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  nav{gap:0 18px}
+  .parts,dl{grid-template-columns:minmax(0,1fr)}
+  .marks img{width:56px;height:56px}
+  thead{display:none}
+  tr{display:block;padding-block:14px;border-bottom:2px solid var(--line)}
+  td{display:block;padding:2px 0;border:0}
+  td:last-child::before{content:"To "}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.board img{transition:none}}
+
+/* Text pages, such as the privacy policy */
+.text header{background:var(--cobalt);color:var(--white);padding-block:18px 56px}
+.text h1{margin:56px 0 12px}
+.text main{padding-block:56px 96px}
+.text h2{margin:44px 0 12px;font-size:28px}
+.text ul{max-width:62ch;padding-left:1.2em}
+.text li+li,.text p+p{margin-top:12px}
