@@ -15,6 +15,7 @@ in this repository — for humans and agents alike.
 - `styles/noscript.css` owns the no-JS fallback styles, loaded inside `<noscript>` in `index.html`.
 - `scripts/site.js` is the default home for browser behavior: DOM wiring, scroll/header behavior, reveal observers, cipher animations, and the i18n loader.
 - `assets/` owns images, logos, fonts, and calligraphy (Arabic words as outlined SVG; each file names its text, meaning, and source typeface).
+- `firzan/` owns the whole page of the Firzan app, served at https://firzan.alkindi.pt from its own Cloudflare Pages project. It is self-contained: its own HTML, CSS, script, fonts, `_headers` and `404.html`, sharing nothing with the main site. Its copy is written in its HTML, in English only, so the dictionary rules below don't apply to it. `/privacy` and `/terms` are linked from the App Store and from inside the app: never move or rename them.
 - Root-level discovery files (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`) are machine-readable manifests for crawlers and AI assistants. They mirror, not replace, the authored copy in `content/<lang>.json`. When that copy or the page structure changes, refresh `sitemap.xml`'s `<lastmod>` and regenerate the prose in `llms-full.txt`.
 
 In short: HTML = structure, content = authored copy per language,
@@ -37,7 +38,7 @@ in `scripts/site.js`; new images, fonts, and logos land under `assets/`.
 - If a UI change needs new styling, put the styling in `styles/main.css`, not in JS.
 - New static files should not be added at repo root unless there is a strong reason. Protocol-mandated files are the exception and belong at root: `robots.txt` (RFC 9309), `sitemap.xml`, `llms.txt`, and `llms-full.txt` (per llmstxt.org), plus Cloudflare Pages' `_headers`, `_redirects`, and `404.html`. Treat them as machine-readable infrastructure, not authored copy.
 - Any change to `content/<lang>.json` must bump `DICT_CACHE_VERSION` in `scripts/site.js` and the matching `content/en.json?v=...` preload URL in `index.html`, in lock-step, in the same commit. Returning visitors are served the dictionary cached under the old version token (localStorage plus `force-cache` fetch, with no revalidation path), so an unbumped version ships stale copy indefinitely; renumbered keys make it wrong copy, not just old copy. This is the rule newcomers miss most often.
-- Every pull request that changes the deployed site bumps `SITE_VERSION` in `scripts/site.js`: major for a rebuild, minor for a feature or new content, patch for a fix. The browser console prints it, so an unbumped version makes two releases look the same.
+- Every pull request that changes the deployed main site bumps `SITE_VERSION` in `scripts/site.js`: major for a rebuild, minor for a feature or new content, patch for a fix. The browser console prints it, so an unbumped version makes two releases look the same.
 - Replacing an image means giving it a new file name and updating its references. Images keep the 4-hour cache, so new art under an old name leaves visitors on the old picture. Redirect the old name to the new one in `_redirects`, for pages that were already open.
 
 ## JavaScript practices
@@ -94,6 +95,7 @@ in one IIFE.
 ## Deployment
 
 - The site is served by Cloudflare Pages, auto-deploying every push to `main`. The linkage is configured in the Cloudflare dashboard and is intentionally invisible in this repo: no workflow file, no CNAME, no deploy config. Pushing to `main` is deploying to production at https://www.alkindi.pt/.
+- https://firzan.alkindi.pt is a second Cloudflare Pages project on this repository, with no build command and `firzan` as its output directory. Pushing to `main` deploys it too.
 - Pages deploys the repository verbatim, so internal files would be publicly served. `_redirects` at repo root is Cloudflare Pages' redirect manifest and the single authoritative list of internal paths kept off production via redirects to `/`. New internal files or directories must be added there in the same commit that introduces them.
 - `_headers` at repo root overrides Pages' 4-hour default asset cache so `scripts/*` and `styles/*` revalidate on every load; without it, deploys ship stale JS/CSS to returning visitors for up to 4 hours. See [ARCHITECTURE.md](ARCHITECTURE.md) for the decision record.
 
