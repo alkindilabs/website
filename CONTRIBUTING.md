@@ -14,7 +14,7 @@ in this repository — for humans and agents alike.
 - `styles/main.css` owns design tokens, layout, component styling, animation, responsive behavior, and visual state classes.
 - `styles/noscript.css` owns the no-JS fallback styles, loaded inside `<noscript>` in `index.html`.
 - `scripts/site.js` is the default home for browser behavior: DOM wiring, scroll/header behavior, reveal observers, cipher animations, and the i18n loader.
-- `assets/` owns images, logos, and fonts.
+- `assets/` owns images, logos, fonts, and calligraphy (Arabic words as outlined SVG; each file names its text, meaning, and source typeface).
 - Root-level discovery files (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`) are machine-readable manifests for crawlers and AI assistants. They mirror, not replace, the authored copy in `content/<lang>.json`. When that copy or the page structure changes, refresh `sitemap.xml`'s `<lastmod>` and regenerate the prose in `llms-full.txt`.
 
 In short: HTML = structure, content = authored copy per language,
